@@ -58,3 +58,12 @@ Dabar **App** komponente perduosime papildomą parametrą.
 `<FeedbackList msg="my custom message" version={2}/>`
 
 Aptarkime kas įvyko ir kaip tai veikia.
+
+### Svarbūs momentai
+
+* Functional components; Class components
+* JSX in React render; Single, multiline JSX; Interpolation
+* Props; Props object decomposition
+* Component lifecycle (vėliau)
+* Adding style
+* Single root component, multiple root components
