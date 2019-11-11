@@ -39,7 +39,7 @@ Sukursime ir išbandysime pirmąjį React komponentą.
 
 Kad pamatytume jį programėlėje, reiktų jį importuoti ir pridėti į App.js komponento turinį.
 
-`
+```
 import FeedbackList from './components/FeedbackList';
 
 function App() {
@@ -49,7 +49,7 @@ function App() {
       </div>
   );
 }
-`
+```
 
 01.02 Išplėskime komponentą, perduodami daugiau parametrų ir parašykime daugiau vaizduojamo kodo.
 
