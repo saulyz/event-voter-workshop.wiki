@@ -10,13 +10,21 @@ Jeigu jūsų bagaže yra keletas svetainių projektų, kuriuose naudojote JavaSc
 
 ### Naudojamos technologijos ir karkasai
 
+* Git
 * NodeJS
 * React
 * Material UI (Material design)
 
 
 ## Pradžia
-Programėlę pradėsime nuo šio taško - https://github.com/saulyz/event-voter-workshop
 
-Tam, kad nereikėtų paruošti programavimo aplinkos jūsų kompiuteryje, pasinaudosime CodeSandbox ir projektą pradėsime atverdami šią nuorodą - https://codesandbox.io/s/github/saulyz/event-voter-workshop
+Tam, kad nereikėtų paruošti programavimo aplinkos jūsų kompiuteryje, pasinaudosime CodeSandbox ir projektą pradėsime atverdami šią nuorodą - https://codesandbox.io/s/github/saulyz/event-voter-workshop. Tolimesnių parengimo žingsnių daryti nereikia.
+
+Jeigu ketinate dirbti lokaliai, t.y. naudodami savo kompiuterio programinę įrangą ir resursus, atlikite šiuos žingsnius:
+1. Įdiegkite Git
+2. Įdiegkite NodeJS
+3. Komandinėje eilutėje įrašykite - `git clone git@github.com:saulyz/event-voter-workshop.git`
+4. Ir sukurtą katalogą atidarykite kodo redaktoriumi.
+
+Kuriant frontend programėles rekomenduojama naudoti [Visual Studio Code](https://code.visualstudio.com/download) kodo redaktorių.
 
