@@ -1,4 +1,5 @@
-# Frontend dirbtuvės. Renginių vertinimo programėlė
+FRONTEND DIRBTUVĖS
+# Renginių vertinimo programėlė
 
 ## Prieš pradedant
 Šios dirbtuvės skirtos klausytojams, kurie siekia išmokti kurti dinamines vartotojo sąsajas ir turi pradines žinias apie web technologijas.
