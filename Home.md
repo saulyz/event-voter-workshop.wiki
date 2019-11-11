@@ -33,9 +33,15 @@ Sukursime ir išbandysime pirmąjį React komponentą.
 
 `components` kataloge sukurkite **FeedbackList.js** ir **FeedbackList.css**.
 
-01.01 Naujam komponentui perduokime parametrus ir atvaizduokime komponento rezultatą.
+**01.01** Naujam komponentui perduokime parametrus ir atvaizduokime komponento rezultatą.
 
-...
+```
+import React from 'react';
+
+export default function FeedbackList(props) {
+  const content = <div>My first component with {props.msg}</div>;
+  return content;
+```
 
 Kad pamatytume jį programėlėje, reiktų jį importuoti ir pridėti į App.js komponento turinį.
 
@@ -45,12 +51,12 @@ import FeedbackList from './components/FeedbackList';
 function App() {
   return (
       <div>
-        <FeedbackList msg="my custom message" version={2}/>
+        <FeedbackList msg="my custom message"/>
       </div>
   );
 }
 ```
 
-01.02 Išplėskime komponentą, perduodami daugiau parametrų ir parašykime daugiau vaizduojamo kodo.
+**01.02** Išplėskime komponentą, perduodami daugiau parametrų ir parašykime daugiau vaizduojamo kodo.
 
 ...
