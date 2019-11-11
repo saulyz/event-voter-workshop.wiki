@@ -1,1 +1,60 @@
-...
+Šiame žingsnyje sukursime ir išbandysime pirmąjį React komponentą.
+
+`components` kataloge sukurkite **FeedbackList.js** ir **FeedbackList.css**.
+
+### 01.01
+Naujam komponentui perduokime parametrus ir atvaizduokime komponento rezultatą.
+
+```
+import React from 'react';
+
+export default function FeedbackList(props) {
+  const content = <div>My first component with {props.msg}</div>;
+  return content;
+}
+```
+
+Kad pamatytume jį programėlėje, reiktų jį importuoti ir pridėti į App.js komponento turinį.
+
+```
+import FeedbackList from './components/FeedbackList';
+
+function App() {
+  return (
+      <div>
+        <FeedbackList msg="my custom message"/>
+      </div>
+  );
+}
+```
+
+### 01.02
+
+FeedbackList.css faile sukurkime paprastą stiliaus taisyklę:
+
+```
+.my-background {
+  background-color: aqua;
+}
+```
+
+Tada išplėskime komponentą, perduodami daugiau parametrų ir parašykime daugiau vaizduojamo kodo, importuokime stiliaus failą. 
+```
+import React from 'react';
+import './FeedbackList.css';
+
+export default function FeedbackList({msg, version}) {
+  return (
+    <div className="my-background">
+      <h1>My first component with {msg}</h1> 
+      <p>This is v.{version}</p>
+    </div>
+  );
+}
+```
+
+Dabar **App** komponente perduosime papildomą parametrą.
+
+`<FeedbackList msg="my custom message" version={2}/>`
+
+Aptarkime kas įvyko ir kaip tai veikia.
