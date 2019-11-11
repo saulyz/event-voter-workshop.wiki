@@ -28,3 +28,11 @@ Jeigu ketinate dirbti lokaliai, t.y. naudodami savo kompiuterio programinę įra
 
 Kuriant frontend programėles rekomenduojama naudoti [Visual Studio Code](https://code.visualstudio.com/download) kodo redaktorių.
 
+## Žingsnis-01
+Sukursime ir išbandysime pirmąjį React komponentą.
+
+`components` kataloge sukurkite **FeedbackList.js** ir **FeedbackList.css**.
+01.01 Naujam komponentui perduokime parametrus ir atvaizduokime komponento rezultatą.
+...
+01.02 Išplėskime komponentą, perduodami daugiau parametrų ir parašykime daugiau vaizduojamo kodo.
+...
