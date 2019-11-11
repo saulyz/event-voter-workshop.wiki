@@ -1,10 +1,11 @@
-FRONTEND DIRBTUVĖS
+**FRONTEND DIRBTUVĖS**
 # Renginių vertinimo programėlė
 
 ## Prieš pradedant
-Šios dirbtuvės skirtos klausytojams, kurie siekia išmokti kurti dinamines vartotojo sąsajas ir turi pradines žinias apie web technologijas.
-* HTML
-* CSS
-* JS
+
+### Reikalingas žinių lygis
+
+Šios dirbtuvės skirtos klausytojams, kurie siekia išmokti kurti dinamines vartotojo sąsajas ir turi praktines žinias apie web technologijas: HTML, CSS, JS.
 
 ## Pradžia
+Programėlę
