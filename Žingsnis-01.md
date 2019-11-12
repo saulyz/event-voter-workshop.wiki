@@ -38,7 +38,9 @@ FeedbackList.css faile sukurkime paprastą stiliaus taisyklę:
 }
 ```
 
-Tada išplėskime komponentą, perduodami daugiau parametrų ir parašykime daugiau vaizduojamo kodo, importuokime stiliaus failą. 
+Išplėskime komponentą. 
+
+Perduokime daugiau parametrų, pridėkime logikos, atvaizdavimo kodo, importuokime stiliaus failą. 
 
 ```javascript
 import React from 'react';
