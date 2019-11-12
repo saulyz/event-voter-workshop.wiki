@@ -163,3 +163,4 @@ Aptarkime kas atlikta ir kokios papildomos galimybės realizuotos.
 * React array render using key prop
 * passing callbacks
 * style properties in JS, object structure
+* passing props deeper
