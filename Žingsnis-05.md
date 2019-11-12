@@ -11,7 +11,7 @@ import CssBaseline from '@material-ui/core/CssBaseline';
 Įr įterpkime šį komponentą į pačią render pradžią. Kad tai veiktų, reikalinga panaudoti `React.Fragment`.
 
 ```javascript
-unction App() {
+function App() {
   // ankstesnis kodas
   return (
     <>
@@ -34,9 +34,99 @@ unction App() {
 
 ## 05.02 layout dalys
 
-Toliau
+**App** komponento render dalyje išskaidykime PageBox komponentus į atskiras "turinio sekcijas".
+
+```javascript
+function App() {
+  // ...
+  return (
+    <>
+      <CssBaseline />
+      <div className="main-content">
+        <div className="main-content__left">
+          <PageBox>
+            <FeedbackList feedbackList={feedbackList}/>
+          </PageBox>
+        </div>
+        <div className="main-content__right">
+          <div className="sub-section">
+            <PageBox>
+              <h2>Renginio informacija</h2>
+            </PageBox>
+          </div>
+          <div className="sub-section">
+            <PageBox>
+              <h2>Renginio rezultatai</h2>
+            </PageBox>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}
+```
+
+Tada **App.css** faile pridėkime stiliaus taisykles paminėtoms klasėms.
+
+```css
+body {
+  background-color: #fafafa;
+}
+
+.main-content {
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+}
+
+.main-content__left {
+  height: 100%;
+  width: 50%;
+  overflow: scroll;
+}
+
+.main-content__right {
+  height: 100%;
+  width: 50%;
+}
+
+.sub-section {
+  height: 50%;
+  width: 100%;
+  overflow: scroll;
+}
+```
+
+Pamatysime, kad didesniuose ekranuose sekcijos optimaliau užpildė ekraną, tačiau mobiliuose įrenginiuose informacija netilptų. 
+
+## 05.03 Responsive
+
+Toliau tęskime stiliaus papildymus **App.css**. Pridėkime 
+
+```css
+@media only screen and (max-width: 600px) {
+  .main-content {
+    height: 100%;
+    flex-direction: column;
+  }
+
+  .main-content__left {
+    width: 100%;
+    overflow: scroll;
+  }
+
+  .main-content__right {
+    height: 100%;
+    width: 100%;
+  }
+}
+```
+
+Dabar galime patikrinti, kad sumažintame ekrane mūsų turinys persitvarko ir sutelpa. Taigi, pritaikymas mobile veikia.
 
 
 ## Svarbūs momentai
+* Browser Developer Tools, Device toolbar: Responsive 
 * [CssBaseline](https://material-ui.com/components/css-baseline/) iš Material UI
 * Single root element / Fragment
+* CSS [media queries](https://developer.mozilla.org/en-US/docs/Web/CSS/Media_Queries/Using_media_queries)
