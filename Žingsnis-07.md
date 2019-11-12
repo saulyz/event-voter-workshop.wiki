@@ -2,7 +2,9 @@
 
 ## 07.01 Dashboard pradžia
 
-Kataloge `src\components` sukurkime **Dashboard.js** komponentą. Importuokime [Typography](https://material-ui.com/api/typography/).
+Kataloge `src\components` sukurkime **Dashboard.js** komponentą. 
+
+Importuokime [Typography](https://material-ui.com/api/typography/). Ir aprašykime ką vaizduos komponentas.
 
 ```javascript
 import React from 'react';
@@ -31,7 +33,7 @@ export default function Dashboard(){
 
 Kol kas sąmoningai praleidžiame `score` vaizdavimą.
 
-Susikurkime šio komponento stiliaus failą **Dashboard.css**, kuriame pridėkime šias taisykles.
+Susikurkime šio komponento stiliaus failą **Dashboard.css**, ir jame pridėkime taisykles.
 
 ```css
 .dashboard {
@@ -48,13 +50,13 @@ Susikurkime šio komponento stiliaus failą **Dashboard.css**, kuriame pridėkim
 }
 ```
 
-Aprašę stilių, importuokime jį į **Dashboard.js**. Tam reikia pridėti eilutę:
+Aprašę stilių, importuokime jį į **Dashboard.js**. Tam, šio komponento importų dalyje, reikia pridėti:
 
 ```javascript
 import './Dashboard.css';
 ```
 
-Belieka pridėti šį komponentą į **App.js**. Taigi, jame pridėkime 
+Belieka pridėti šį komponentą į **App.js**. Taigi, šio komponento importų dalyje pridėkime:
 
 ```javascript
 import Dashboard from './components/Dashboard';
@@ -80,3 +82,4 @@ ir render dalyje atitinkamoje vietoje pridėkime
 ```
 
 ## Svarbūs momentai
+* [CSS BEM](http://getbem.com/introduction/)
