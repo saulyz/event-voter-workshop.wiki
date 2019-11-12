@@ -86,6 +86,70 @@ export default function ScoreIcon() {
 
 Pridėkime daugiau logikos, kad galėtume pavaizduoti neigiamą vertinimą.
 
+```javascript
+import React from 'react';
+import Avatar from '@material-ui/core/Avatar';
+import ThumbUpIcon from '@material-ui/icons/ThumbUp';
+import ThumbDownIcon from '@material-ui/icons/ThumbDown';
+
+export default function ScoreIcon({ score, onClick }) {
+  if (!score) {
+    return null;
+  }
+  if (score >= 0) {
+    return (
+      <Avatar
+        variant="rounded"
+        onClick={onClick}
+        style={{ backgroundColor: '#a5d6a7' }}
+      >
+        <ThumbUpIcon />
+      </Avatar>
+    );
+  } else {
+    return (
+      <Avatar
+        variant="rounded"
+        onClick={onClick}
+        style={{ backgroundColor: '#ef9a9a' }}
+      >
+        <ThumbDownIcon />
+      </Avatar>
+    );
+  }
+}
+```
+
+Prisidėkime **ScoreIcon** į **FeedbackList** komponentą
+
+```javascript
+import ScoreIcon from './ScoreIcon';
+```
+
+Komponente **FeedbackList** panaikinkime nebenaudojamus importus: Avatar, ThumbUpIcon.
+
+ir atitinkamai pakeiskime šiame fragmente, kad vaizdavime naudotume **ScoreIcon**
+
+```javascript
+<ListItemAvatar>
+  <ScoreIcon/>
+</ListItemAvatar>
+```
+
+Dabar pakoreguokime duomenis **App** komponente, kad būtų neigiamas vertinimas.
+
+```javascript
+const feedbackList = [
+    { id: '01', name: 'Jonas', datetime: 'YYYY-MM-DD', score: 1, text: 'komentaras kaip vertina Jonas'},
+    { id: '02', name: 'Aldona', datetime: 'YYYY-MM-DD', score: -1, text: 'komentaras kaip vertina Aldona'},
+  ];
+````
+
+Ir **FeedbackList** viduje **ScoreIcon** komponentui perduokime vertinimo parametrą.
+
+```javascript
+<ScoreIcon score={feedback.score}/>
+````
 
 
 
