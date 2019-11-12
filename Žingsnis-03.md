@@ -152,6 +152,8 @@ Ir **FeedbackList** viduje **ScoreIcon** komponentui perduokime vertinimo parame
 <ScoreIcon score={feedback.score}/>
 ````
 
+Turėtumėte pamatyti, kad vertinimų sąrašo elementai atrodo skirtingai pagal duomenis.
+
 Aptarkime kas atlikta ir kokios papildomos galimybės realizuotos.
 
 
