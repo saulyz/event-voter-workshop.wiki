@@ -65,9 +65,33 @@ Turėtume pamatyti, kad visi sąrašo elementai yra pagal mūsų duomenis Kol ka
 
 ## 03.03 - ScoreIcon
 
+Sukurkime naują failą  **ScoreIcon.js**, kuriame aprašysime komponentą.
+
+```javascript
+import React from 'react';
+import Avatar from '@material-ui/core/Avatar';
+import ThumbUpIcon from '@material-ui/icons/ThumbUp';
+
+export default function ScoreIcon() {
+  return (
+    <Avatar
+      variant="rounded"
+      style={{ backgroundColor: '#a5d6a7' }}
+    >
+      <ThumbUpIcon />
+    </Avatar>
+  );
+}
+```
+
+Pridėkime daugiau logikos, kad galėtume pavaizduoti neigiamą vertinimą.
+
+
 
 
 ## Svarbūs momentai
 * props decomposition
 * [map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map) function
 * React array render using key prop
+* passing callbacks
+* style properties in JS, object structure
