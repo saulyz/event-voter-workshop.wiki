@@ -2,7 +2,8 @@
 
 `components` kataloge sukurkite **FeedbackList.js** ir **FeedbackList.css**.
 
-### 01.01
+### 01.01 - paprastas komponentas
+
 Naujam komponentui perduokime parametrus ir atvaizduokime komponento rezultatą.
 
 ```javascript
@@ -30,7 +31,7 @@ function App() {
 
 Naršyklėje turėtumėte pamatyti, kad komponentas yra vaizduojamas, yra rodomas perduotas parametras.
 
-### 01.02
+### 01.02 - sudėtingesnis komponentas
 
 FeedbackList.css faile sukurkime paprastą stiliaus taisyklę:
 
