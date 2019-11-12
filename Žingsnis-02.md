@@ -1,6 +1,6 @@
-Šiame žingsnyje pradėsime naudoti karkasą "Material UI" ir perdarysime FeedbackList komponentą, kad galėtume pavaizduoti vertinimų srautą.
+Šiame žingsnyje pradėsime naudoti karkasą "Material UI" ir perdarysime statišką FeedbackList komponentą, kad galėtume pavaizduoti vertinimų srautą.
 
-## 02.01 - paprastas List
+## 02.01 - pradinis paprastas List
 
 Mums reikalingas sąrašas - [Lists](https://material-ui.com/components/lists/).
 
@@ -47,4 +47,41 @@ Tuo tarpu App.js komponento viduje pakoreguokite FeedbackList komponento naudoji
 <FeedbackList/>
 ````
 
-## 02.02 - sąrašui pridedame papildomus elementus
+## 02.02 - komponentui ListItem pridedame ikoną
+
+Sąrašui pridėkime ikonėlę. Pamatysime, kad reikia pridėti ir daugiau su List susijusių Material UI elementų. Visas [ikonų sąrašas](https://material-ui.com/components/material-icons/).
+
+```javascript
+import React from 'react';
+import List from '@material-ui/core/List';
+import ListItem from '@material-ui/core/ListItem';
+import ListItemText from '@material-ui/core/ListItemText';
+import ListItemAvatar from '@material-ui/core/ListItemAvatar';
+import Avatar from '@material-ui/core/Avatar';
+import ThumbUpIcon from '@material-ui/icons/ThumbUp';
+
+import './FeedbackList.css';
+
+export default function FeedbackList() {
+  return (
+    <List>
+      <ListItem>
+        <ListItemAvatar>
+          <Avatar>
+            <ThumbUpIcon/>
+          </Avatar>
+        </ListItemAvatar>
+        <ListItemText
+          primary="Vardas"
+          secondary="informacinis tekstas"
+        />
+      </ListItem>
+    </List>
+  );
+}
+```
+
+## Svarbūs momentai
+
+* named imports
+* props naudojimas Material komponentuose
