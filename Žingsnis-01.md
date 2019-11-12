@@ -28,6 +28,8 @@ function App() {
 }
 ```
 
+Naršyklėje turėtumėte pamatyti, kad komponentas yra vaizduojamas, yra rodomas perduotas parametras.
+
 ### 01.02
 
 FeedbackList.css faile sukurkime paprastą stiliaus taisyklę:
