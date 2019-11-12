@@ -81,5 +81,77 @@ ir render dalyje atitinkamoje vietoje pridėkime
 // ...
 ```
 
+## 07.02 DashboardScore
+
+Sukurkime komponentą, kuris Dashboard komponento viduje atvaizduos bendrą vertinimo rezultatą.
+
+Kataloge `src\components` sukurkime failą **DashboardScore.js**.
+
+```javascript
+import React from 'react';
+import ScoreSeparatorIcon from '@material-ui/icons/Remove';
+import ScoreIcon from './ScoreIcon';
+
+export default function DashboardScore() {
+  return (
+    <div className="dashboard-score">
+      <div className="dashboard-score__box">
+        <h4 className="dashboard-score__scoreboard-item">0</h4>
+        <ScoreIcon score={1}/>
+      </div>
+      <div className="dashboard-score__scoreboard-item">
+        <ScoreSeparatorIcon />
+      </div>
+      <div className="dashboard-score__box">
+        <ScoreIcon score={-1}/>
+        <h4 className="dashboard-score__scoreboard-item">0</h4>
+      </div>
+    </div>
+  );
+}
+```
+
+> **SVARBU !**
+> Kad nedarytume iš naujo tokių pačių ikonų, galime panaudoti turimą komponentą **ScoreIcon**. Jį sukūrėmė [03.03 žingsnyje](https://github.com/saulyz/event-voter-workshop/wiki/%C5%BDingsnis-03#0303---scoreicon). Jis gali turėti parametrus.
+
+Ten pat sukurkime stiliaus failą **DashboardScore.css** ir jame taisykles
+
+```css
+.dashboard-score {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 20px;
+}
+
+.dashboard-score__box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.dashboard-score__scoreboard-item {
+  margin: 0 10px;
+  font-size: 2em;
+}
+```
+
+Pridėkime sukurtą statinį komponentą **DashboardScore** į prieš tai sukurtą **Dashboard**.
+
+Tai paprasta - importuojame komponentą ir pridedame į render. Atitinkamose  **Dashboard.js** vietose:
+
+```javascript
+// ...
+import DashboardScore from './DashboardScore';
+// ...
+<div className="dashboard__event-score">
+  <DashboardScore/>
+</div>
+// ...
+```
+
 ## Svarbūs momentai
+* Turimo Komponento "ScoreIcon" pakartotinis panaudojimas (reuse)
 * [CSS BEM](http://getbem.com/introduction/)
+* named imports - `import ScoreSeparatorIcon from '@material-ui/icons/Remove';`
