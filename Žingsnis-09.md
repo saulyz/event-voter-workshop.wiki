@@ -1,0 +1,1 @@
+Šiame žingsnyje realizuosime vartotojo duomenų įvedimą AddFeedbackForm viduje, surinktus duomenis užregistruosime programėlės duomenų saugykloje (kol kas tai `feedbackList` masyvas).
