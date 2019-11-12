@@ -33,3 +33,41 @@ export default function FeedbackList({feedbackList}) {
 }
 ```
 
+Naršyklės konsolėje galime pamatyti, kad gavome masyvą, kuriame yra 2 objektai.
+
+## 03.02 sąrašo pagal duotus duomenis vaizdavimas
+
+Masyvo elementams iteruoti naudosime [map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map) funkciją.
+
+```javascript
+export default function FeedbackList({feedbackList}) {
+  return (
+    <List>
+      {feedbackList.map(feedback => (
+        <ListItem key={feedback.id}>
+          <ListItemAvatar>
+            <Avatar>
+              <ThumbUpIcon/>
+            </Avatar>
+          </ListItemAvatar>
+          <ListItemText
+            primary={feedback.name}
+            secondary={<> {feedback.datetime} / {feedback.text}</>}
+          />
+        </ListItem>
+      ))}
+    </List>
+  );
+}
+```
+
+Turėtume pamatyti, kad visi sąrašo elementai yra pagal mūsų duomenis Kol kas ignoravome `score` parametrą. 
+
+## 03.03 - ScoreIcon
+
+
+
+## Svarbūs momentai
+* props decomposition
+* [map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map) function
+* React array render using key prop
