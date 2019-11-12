@@ -51,7 +51,7 @@ Tada padarykime komponentų kompoziciją. Į PageBox komponento vidų įdėkime 
 
 ```javascript
 function App() {
-  // ankstesnis kodas
+  // ...
   return (
       <div>
         <FeedbackList feedbackList={feedbackList}/>
@@ -69,7 +69,7 @@ Galime matyti, kad tekstas vaizduojamas komponento viduje.
 
 ```javascript
 function App() {
-  // ankstesnis kodas
+  // ...
   return (
       <div>
         <PageBox>
