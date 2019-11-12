@@ -63,6 +63,28 @@ function App() {
 
 Galime matyti, kad tekstas vaizduojamas komponento viduje.
 
+## 04.02 PageBox naudojimas layout
+
+**App** komponente pridėkime keletą PageBox ir į juos perkelkime kitus komponentus.
+
+```javascript
+function App() {
+  // ankstesnis kodas
+  return (
+      <div>
+        <PageBox>
+          <FeedbackList feedbackList={feedbackList}/>
+        </PageBox>
+        <PageBox>
+          <h2>Renginio informacija</h2>
+        </PageBox>
+        <PageBox>
+          <h2>Renginio rezultatai</h2>
+        </PageBox>
+      </div>
+  );
+}
+```
 
 ## Svarbūs momentai
 * React props children
