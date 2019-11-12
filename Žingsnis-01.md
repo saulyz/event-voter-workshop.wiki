@@ -1,6 +1,6 @@
 Šiame žingsnyje sukursime ir išbandysime pirmąjį React komponentą.
 
-`components` kataloge sukurkite **FeedbackList.js** ir **FeedbackList.css**.
+`src\components` kataloge sukurkite **FeedbackList.js** ir **FeedbackList.css**.
 
 ## 01.01 - paprastas komponentas
 
