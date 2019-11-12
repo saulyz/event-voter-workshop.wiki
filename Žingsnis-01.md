@@ -33,7 +33,7 @@ function App() {
 FeedbackList.css faile sukurkime paprastą stiliaus taisyklę:
 
 ```css
-.my-background {
+.Feedback-List {
   background-color: aqua;
 }
 ```
@@ -45,8 +45,9 @@ import React from 'react';
 import './FeedbackList.css';
 
 export default function FeedbackList({msg, version}) {
+  const classes = `Feedback-List Feedback-List-${version}`;
   return (
-    <div className="my-background">
+    <div className={classes}>
       <h1>My first component with {msg}</h1> 
       <p>This is v.{version}</p>
     </div>
@@ -56,7 +57,9 @@ export default function FeedbackList({msg, version}) {
 
 Dabar **App** komponente perduosime papildomą parametrą.
 
-`<FeedbackList msg="my custom message" version={2}/>`
+```javascript
+<FeedbackList msg="my custom message" version={2}/>
+```
 
 Aptarkime kas įvyko ir kaip tai veikia.
 
