@@ -84,7 +84,24 @@ export default function ScoreIcon() {
 }
 ```
 
-Pridėkime daugiau logikos, kad galėtume pavaizduoti neigiamą vertinimą.
+
+Prisidėkime **ScoreIcon** į **FeedbackList** komponentą
+
+```javascript
+import ScoreIcon from './ScoreIcon';
+```
+
+Komponente **FeedbackList** panaikinkime nebenaudojamus importus: Avatar, ThumbUpIcon.
+
+ir atitinkamai pakeiskime šiame fragmente, kad vaizdavime naudotume **ScoreIcon**
+
+```javascript
+<ListItemAvatar>
+  <ScoreIcon/>
+</ListItemAvatar>
+```
+
+**ScoreItem** komponente pridėkime daugiau logikos, kad galėtume pavaizduoti neigiamą vertinimą.
 
 ```javascript
 import React from 'react';
@@ -120,22 +137,6 @@ export default function ScoreIcon({ score, onClick }) {
 }
 ```
 
-Prisidėkime **ScoreIcon** į **FeedbackList** komponentą
-
-```javascript
-import ScoreIcon from './ScoreIcon';
-```
-
-Komponente **FeedbackList** panaikinkime nebenaudojamus importus: Avatar, ThumbUpIcon.
-
-ir atitinkamai pakeiskime šiame fragmente, kad vaizdavime naudotume **ScoreIcon**
-
-```javascript
-<ListItemAvatar>
-  <ScoreIcon/>
-</ListItemAvatar>
-```
-
 Dabar pakoreguokime duomenis **App** komponente, kad būtų neigiamas vertinimas.
 
 ```javascript
@@ -151,6 +152,7 @@ Ir **FeedbackList** viduje **ScoreIcon** komponentui perduokime vertinimo parame
 <ScoreIcon score={feedback.score}/>
 ````
 
+Aptarkime kas atlikta ir kokios papildomos galimybės realizuotos.
 
 
 ## Svarbūs momentai
