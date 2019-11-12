@@ -5,7 +5,7 @@
 ### 01.01
 Naujam komponentui perduokime parametrus ir atvaizduokime komponento rezultatą.
 
-```
+```javascript
 import React from 'react';
 
 export default function FeedbackList(props) {
