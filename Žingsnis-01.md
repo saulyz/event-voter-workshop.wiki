@@ -70,6 +70,7 @@ Aptarkime kas įvyko ir kaip tai veikia.
 
 ## Svarbūs momentai
 
+* import, export
 * Functional components; Class components
 * JSX in React render; Single, multiline JSX; Interpolation
 * Props; Props object decomposition
