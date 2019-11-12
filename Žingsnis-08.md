@@ -77,3 +77,4 @@ Vėliau šį sprendimą pakeisime. Aptarkime kodėl tai nėra gerai.
 * [filter](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter) funkcija
 * [chaining filter and map](https://medium.com/poka-techblog/simplify-your-javascript-use-map-reduce-and-filter-bd02c593cc2d)
 * arrow functions
+* komponentų kūrimas apsisaugant nuo klaidų
