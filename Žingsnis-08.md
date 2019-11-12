@@ -26,7 +26,54 @@ export default function DashboardScore({likes, dislikes, onLikeClick, onDislikeC
 
 Po šio pakeitimo, niekas vizualiai nepasikeitė. Ir tai yra svarbu.
 
+## 08.02 rezultato skaičiavimas Dashboard
+
+Kad komponentas **DashboardScore** parodytų teisingą rezultatą, iš kažkur turime jį gauti. Arba patys apskaičiuoti.
+
+Dabar šiuos veiksmus atliksime tėviniame komponente, t.y. **Dashboard**.
+
+1) Taigi, **Dashboard** komponente pasidarykime galimybę gauti duomenis. 
+
+2) Ir naudodami filter bei map funkcijas (chaining principu) apskaičiuokime rezultatą. 
+
+3) O tada perduokim kaip parametrus į **DashboardScore**.
+
+```javascript
+export default function Dashboard({feedbackList = []}){
+  const validScores = feedbackList.filter(f => f.score).map(f => f.score);
+  const likes = validScores.filter(score => score >= 0).length;
+  const dislikes = validScores.filter(score => score < 0).length;
+
+  return (
+  // ...
+    <div className="dashboard__event-score">
+      <DashboardScore likes={likes} dislikes={dislikes}/>
+    </div>
+  // ...
+  );
+}
+```
+
+**App** komponente turėdami visus pradinius duomenis, perduokime juos gilyn į **Dashboard**. (duomenys keliauja gilyn: App->Dashboard->DashboardScore)
+
+**App.js** render dalyje pakoreguokime 
+
+```javascript
+<Dashboard feedbackList={feedbackList}/>
+```
+
+Turėtumėte pastebėti, kad renginio vertinimo rezultatas pasikeitė. Jeigu norite **App.js** komponente galite papildyti masyvo `feedbackList` reikšmes, į kurias sureaguos mūsų prijungti komponentai.
+
+> **DĖMESIO !**
+> Tai nėra geras sprendimas.
+
+Vėliau šį sprendimą pakeisime. Aptarkime kodėl tai nėra gerai.
+
+Žingsnį baigiame tuo, kad Dashboard komponentas vaizduoja vertinimo rezultatą (realų), kuris priklauso nuo vartotojų reakcijos duomenų.
 
 ## Svarbūs momentai
 * Kur saugoma programėlės būsena (pagrindinė info)
 * passing props
+* [filter](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter) funkcija
+* [chaining filter and map](https://medium.com/poka-techblog/simplify-your-javascript-use-map-reduce-and-filter-bd02c593cc2d)
+* arrow functions
