@@ -16,7 +16,7 @@ export default function FeedbackList(props) {
 
 Kad pamatytume jį programėlėje, reiktų jį importuoti ir pridėti į App.js komponento turinį.
 
-```
+```javascript
 import FeedbackList from './components/FeedbackList';
 
 function App() {
@@ -32,14 +32,15 @@ function App() {
 
 FeedbackList.css faile sukurkime paprastą stiliaus taisyklę:
 
-```
+```css
 .my-background {
   background-color: aqua;
 }
 ```
 
 Tada išplėskime komponentą, perduodami daugiau parametrų ir parašykime daugiau vaizduojamo kodo, importuokime stiliaus failą. 
-```
+
+```javascript
 import React from 'react';
 import './FeedbackList.css';
 
