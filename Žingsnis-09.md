@@ -16,6 +16,8 @@ Sukurkime deklaraciją naudodami `useState`, kuri leistų keisti komponento būs
 
 Tada komponento logikos kintamuosius bei funkcijas, kurios padėtų realizuoti UI pasikeitimus.
 
+Pirmiausia - _vertinimo_ (`score`) reikšmei.
+
 ```javascript
 export default function AddFeedbackForm({initialValues = {}}) {
   const [score, setScore] = useState(initialValues.score);
@@ -68,9 +70,41 @@ Turėtume galėti formoje pasirinkti "Like" arba "Dislike" reikšmę.
 
 ## 09.02 tekstų įvedimas ir vaizdavimas
 
+Tuo pačiu principu turime realizuoti ir tekstinės informacijos - _vardo_ (`name`), _komentaro_ (`text`) įvedimą.
 
+Sukurkime papildomas deklaracijas naudodami `useState`, kuri leistų keisti papildomus komponento būsenos kintamuosius. 
+
+```javascript
+const [name, setName] = useState(initialValues.name || '');
+const [text, setText] = useState(initialValues.text || '');
+````
+
+Tada render dalyje galime pridėti sąsajas: reikšmei rodyti, reikšmės pokyčio nustatymui:
+
+```javascript
+// ...
+  <TextField
+    label="Name"
+    fullWidth
+    margin="normal"
+    value={name}
+    onChange={e => setName(e.target.value)}
+  />
+  <TextField
+    label="Your comments"
+    placeholder="Can add multiline text here"
+    multiline
+    fullWidth
+    margin="normal"
+    helperText="comments are optional"
+    value={text}
+    onChange={e => setText(e.target.value)}
+  />
+// ...
+```
 
 ## Svarbūs momentai
+* Accessibility - formos valdymas klaviatūra
 * [React hooks](https://reactjs.org/docs/hooks-intro.html)
 * Functional component
-* Accessibility - formos valdymas klaviatūra
+* Events: onClick, onChange. [Event handlers in functional components](https://www.robinwieruch.de/react-function-component)
