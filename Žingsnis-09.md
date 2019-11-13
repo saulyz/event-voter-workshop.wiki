@@ -132,13 +132,66 @@ Funkcijos `onCancel` ir `handleFormSubmit` yra callback funkcijos.
 
 `onCancel` priimkime iš komponento parametrų. `handleFormSubmit` - susikursime patys.
 
-**Atkreipkite dėmesį**, kad `Submit` mygtukas turi UX validaciją. Neįvedus vertinimo `score` jis yra neaktyvus.
+**Atkreipkite dėmesį**, kad `Submit` mygtukas turi UX validaciją. Neįvedus vertinimo `score` jis yra neaktyvus. Tai išpildo validacijos reikalavimą.
 
+Dabar turėtume sukurti ir aprašyti funkcijas, kurias ką tik panaudojome. Taip pat pridedame galimybę komponentui gauti parametrus.
 
+```javascript
+export default function AddFeedbackForm({onCancel, onAddFeedback, initialValues = {}}) {
+// ...
+
+  function handleFormSubmit() {
+    const DEFAULT_NAME = 'Anonymous';
+    onAddFeedback({
+      score, 
+      name: name || DEFAULT_NAME, 
+      text});
+  }
+// ...
+```
+
+Paspaudus "Submit" mes įvykdome funkciją `onAddFeedback`, kurią mums perduos tėvinis komponentas. Taip išsiųsime įvestus duomenis.
+
+Komponente **App** turime sukurti funckcijas, kurias perduodame į **AddFeedbackForm** komponentui.
+
+Taigi, **App.js** komponente prisidėkime `useState`, kad galėtume turėti būsenos kintamąjį.
+
+```javascript
+import React, { useEffect, useState } from 'react';
+```
+ir 
+
+```javascript
+function App() {
+  const initialFeedbackList = [
+    { id: '01', name: 'Jonas', datetime: 'YYYY-MM-DD', score: 1, text: 'komentaras kaip vertina Jonas'},
+    { id: '02', name: 'Aldona', datetime: 'YYYY-MM-DD', score: -1, text: 'komentaras kaip vertina Aldona'},
+  ];
+
+  const [feedbackList, setFeedbackList] = useState(initialFeedbackList);
+
+  function addFeedback(feedbackInput) {
+    const now = new Date();
+    const newEntry = {
+      id: Math.random(), 
+      name: feedbackInput.name, 
+      datetime: now.toUTCString(), 
+      score: feedbackInput.score, 
+      text: feedbackInput.text
+    };
+    setFeedbackList(prevFeedbackList => [newEntry, ...prevFeedbackList]);
+  };
+
+  function cancelFeedback() {
+    console.log('feedback canceled');
+  }
+// ...
+```
 
 
 ## Svarbūs momentai
 * Accessibility - formos valdymas klaviatūra
+* Vartotojo įvesties validacija
 * [React hooks](https://reactjs.org/docs/hooks-intro.html)
 * Functional component
 * Events: onClick, onChange. [Event handlers in functional components](https://www.robinwieruch.de/react-function-component)
