@@ -71,7 +71,7 @@ Tada render dalyje pridėkime jį ir priskirkime parametrą - Youtube Live trans
 `eventId` prisiskirkime App komponento viršuje prie pradinių reikšmių:
 
 ```javascript
-const eventId = 'i0A3-wc0rpw';
+const eventId = 'xwFMtkbumxM';
 ```
 
 Vėliau šis kintamasis turėtų būti nustatomas pagal unikalų renginį.
