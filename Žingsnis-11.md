@@ -42,3 +42,31 @@ Ten pat sukurkime VideoStream.css, kuriame pridėkime stiliaus taisykles.
   }
 }
 ```
+
+Norint pavaizduoti jį programėlėje, reiktų pridėti į **App** komponente numatytą `PageBox` vietą.
+
+**App.js** viduje importuokime sukurtą komponentą
+
+```javascript
+import VideoStream from './components/VideoStream';
+```
+
+Tada render dalyje pridėkime jį ir priskirkime parametrą - Youtube Live transliacijos kodą (veiks ir tiesiog youtube video įrašo kodas)
+
+```javascript
+<div className="main-content__right">
+  <div className="sub-section">
+    <PageBox>
+      <VideoStream
+        videoUrl={`https://www.youtube.com/embed/${eventId}?controls=0`}
+      />
+    </PageBox>
+  </div>
+
+  // Dashboard
+</div>
+```
+
+`eventId` prisiskirkime App komponento viršuje prie pradinių reikšmių:
+
+
