@@ -50,9 +50,63 @@ Dabar reiktų realizuoti modalo atidarymo, uždarymo valdymą.
 
 ## 10.02 PageControls
 
-Sukurkime naują komponentą
-
 Kataloge `src\layout` sukurkime naują komponentą **PageControls.js**.
 
 ```javascript
+import Fab from '@material-ui/core/Fab';
+import AddIcon from '@material-ui/icons/Add';
+import React from 'react';
 
+import './PageControls.css';
+
+export default function PageControls({ onOpenFeedbackForm }) {
+  return (
+    <div className="page-controls">
+      <Fab color="primary" aria-label="add" onClick={onOpenFeedbackForm}>
+        <AddIcon />
+      </Fab>
+    </div>
+  );
+}
+```
+
+Callback funkciją `onOpenFeedbackForm` sukursime ir panaudosime vėliau.
+
+Tame pačiame kataloge susikurkime **PageControls.css** ir jame pridėkime stiliaus taisykles:
+
+```css
+.page-controls {
+  margin: 0;
+  top: auto;
+  right: 20px;
+  bottom: 20px;
+  left: auto;
+  position: fixed;
+}
+```
+
+Šį komponentą reiktų panaudoti viduje **App**.
+
+App.js viduje pridėkime:
+
+```javascript
+import PageControls from './layout/PageControls';
+```
+
+ir render dalies pačioje apačioje
+
+```javascript
+return (
+  <>
+    <CssBaseline />
+    <div className="main-content">
+      // ...
+    </div>
+    <PageControls/>
+  </>
+);
+```
+
+Galime pastebėti, kad dešiniam apatiniam kampe atsirado apvalus mygtukas, tačiau modalas su forma jį užstoja.
+
+## Svarbūs momentai
