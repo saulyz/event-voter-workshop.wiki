@@ -188,6 +188,15 @@ function App() {
 // ...
 ```
 
+Belieka, pakeisti render dalyje susiejimą:
+
+```javascript
+<AddFeedbackForm onCancel={cancelFeedback} onAddFeedback={addFeedback}/>
+```
+
+Taigi, dabar viskas veikia. **App** komponento funkcionalumas `addFeedback` ir `cancelFeedback` perduodamas į **AddFeedbackForm** komponentą.
+
+Matosi, kad naują vartotojo vertinimą pridėsime į masyvo pradžią.
 
 ## Svarbūs momentai
 * Accessibility - formos valdymas klaviatūra
