@@ -29,7 +29,8 @@ Komponente **FeedbackList** pasidarykime perduotų duomenų priėmimą.
 ```javascript
 export default function FeedbackList({feedbackList}) {
   console.log(feedbackList);
-  // kita dalis lieka
+  
+  // ...
 }
 ```
 
