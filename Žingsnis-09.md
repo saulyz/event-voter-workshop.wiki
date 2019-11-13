@@ -103,8 +103,43 @@ Tada render dalyje galime pridėti sąsajas: reikšmei rodyti, reikšmės pokyč
 // ...
 ```
 
+## 09.03 patvirtinimas ir duomenų perdavimas
+
+Įvedimo duomenis surinkus, reiktų juos patikrinti ir perduoti aukštesniam komponentui.
+
+Mūsų atveju, **validacija** turėtų tikrinti ar yra įvestas vertinimas `score`. O neįvestą vardą forma turėtų pakeisti į "Anonymous".
+
+Komponento **AddFeedbackForm** render dalyje pakeiskime prijungdami keletą naujų funkcijų:
+
+
+```javascript
+// ...
+  <Button onClick={onCancel} color="default">
+    Cancel
+  </Button>
+  <Button
+    onClick={handleFormSubmit}
+    color="primary"
+    variant="contained"
+    disabled={score == null}
+  >
+    Submit
+  </Button>
+// ...
+```
+
+Funkcijos `onCancel` ir `handleFormSubmit` yra callback funkcijos.
+
+`onCancel` priimkime iš komponento parametrų. `handleFormSubmit` - susikursime patys.
+
+**Atkreipkite dėmesį**, kad `Submit` mygtukas turi UX validaciją. Neįvedus vertinimo `score` jis yra neaktyvus.
+
+
+
+
 ## Svarbūs momentai
 * Accessibility - formos valdymas klaviatūra
 * [React hooks](https://reactjs.org/docs/hooks-intro.html)
 * Functional component
 * Events: onClick, onChange. [Event handlers in functional components](https://www.robinwieruch.de/react-function-component)
+* [Update state for array](https://www.robinwieruch.de/react-state-array-add-update-remove)
