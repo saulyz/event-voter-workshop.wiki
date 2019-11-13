@@ -70,7 +70,7 @@ export default function PageControls({ onOpenFeedbackForm }) {
 }
 ```
 
-Callback funkciją `onOpenFeedbackForm` sukursime ir panaudosime vėliau.
+Callback funkciją `onOpenFeedbackForm` sukursime ir panaudosime vėliau. Ji bus suvykdoma paspaudus mygtuką.
 
 Tame pačiame kataloge susikurkime **PageControls.css** ir jame pridėkime stiliaus taisykles:
 
@@ -109,4 +109,69 @@ return (
 
 Galime pastebėti, kad dešiniam apatiniam kampe atsirado apvalus mygtukas, tačiau modalas su forma jį užstoja.
 
+## 10.03 modalo atidarymas, uždarymas
+
+Kad galėtume **App** komponente kontruoliuoti modalo atidarymą, uždarymą ir atitinkamai vaizduoti elementus, reiktų vėl pasinaudoti būsenos kintamaisiais ir parašyti komponento logikos funkcijas.
+
+```javascript
+const [feedbackFormVisible, setFeedbackFormVisible] = useState(false);
+``` 
+
+Perkelkime `<AddFeedbackForm/>` į render pabaigą šalia susijusio komponento `<PageControls/>`.
+
+Tada apskliauskime `<AddFeedbackForm/>` logine sąlyga (JSX formato), kuri tikrintų ar rodyti šią formą.
+
+```javascript
+return (
+  <>
+    // ...
+    <PageControls/>
+    {feedbackFormVisible && (
+      <AddFeedbackForm onCancel={cancelFeedback} onAddFeedback={addFeedback}/>
+    )}
+  </>
+);
+```
+
+Kadangi `feedbackFormVisible` pradinė reikšmė nustatoma `false`, AddFeedbackForm komponentas neberodomas.
+
+Tęskime darbą **App.js** ir parašykime funkcijas `showFeedbackForm()` ir `hideFeedbackForm()`, kurios leis rodyti ir paslėps modalą. Ištrinkime funkciją `cancelFeedback()`, nes vietoj jos naudosime `hideFeedbackForm()`.
+
+```javascript
+function addFeedback(feedbackInput) {
+
+  // viskas lieka, tik prisideda uždarymas
+
+  hideFeedbackForm();
+};
+
+function hideFeedbackForm() {
+  setFeedbackFormVisible(false);
+}
+
+function showFeedbackForm(initialValues = {}) {
+  setFeedbackFormVisible(true);
+}
+```
+
+Dabar šias funkcijas prijungime į render dalyje panaudotus `PageControls` ir `AddFeedbackForm`:
+
+```javascript
+return (
+  <>
+    // ...
+    <PageControls onOpenFeedbackForm={showFeedbackForm}/>
+    {feedbackFormVisible && (
+      <AddFeedbackForm onCancel={hideFeedbackForm} onAddFeedback={addFeedback}/>
+    )}
+  </>
+);
+```
+
+Dabar mūsų forma veikia: paspaudus mygtuką atsidaro modalas, paspaudus "Cancel" arba modalo išorėje, užsidaro.
+
+
 ## Svarbūs momentai
+* Programėlės pagrindinių duomenų (būsenų) saugojimo vieta
+* Callback perdavimas child komponentams
+* Logika JSX
