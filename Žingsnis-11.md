@@ -26,7 +26,7 @@ export default function VideoStream({videoUrl}) {
 }
 ```
 
-Ten pat sukurkime VideoStream.css, kuriame pridėkime stiliaus taisykles.
+Ten pat sukurkime **VideoStream.css**, kuriame pridėkime stiliaus taisykles.
 
 ```css
 .video-stream {
@@ -45,7 +45,7 @@ Ten pat sukurkime VideoStream.css, kuriame pridėkime stiliaus taisykles.
 
 Norint pavaizduoti jį programėlėje, reiktų pridėti į **App** komponente numatytą `PageBox` vietą.
 
-**App.js** viduje importuokime sukurtą komponentą
+**App.js** viduje importuokime ką tik sukurtą komponentą.
 
 ```javascript
 import VideoStream from './components/VideoStream';
@@ -64,9 +64,20 @@ Tada render dalyje pridėkime jį ir priskirkime parametrą - Youtube Live trans
   </div>
 
   // Dashboard
+
 </div>
 ```
 
 `eventId` prisiskirkime App komponento viršuje prie pradinių reikšmių:
+
+```javascript
+const eventId = 'i0A3-wc0rpw';
+```
+
+Vėliau šis kintamasis turėtų būti nustatomas pagal unikalų renginį.
+
+Taigi, Renginio informacijos bloke yra rodomas Youtube video, kuris veikia įprastai, kaip ir Youtube.
+
+
 
 
