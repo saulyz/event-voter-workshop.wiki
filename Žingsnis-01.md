@@ -7,6 +7,7 @@
 Naujam komponentui perduokime parametrus ir atvaizduokime komponento rezultatą.
 
 ```javascript
+//FeedbackList.js
 import React from 'react';
 
 export default function FeedbackList(props) {
@@ -18,6 +19,7 @@ export default function FeedbackList(props) {
 Kad pamatytume jį programėlėje, reiktų jį importuoti ir pridėti į App.js komponento turinį.
 
 ```javascript
+//App.js
 import FeedbackList from './components/FeedbackList';
 
 function App() {
@@ -36,6 +38,7 @@ Naršyklėje turėtumėte pamatyti, kad komponentas yra vaizduojamas, yra rodoma
 FeedbackList.css faile sukurkime paprastą stiliaus taisyklę:
 
 ```css
+/*FeedbackList.css*/
 .Feedback-List {
   background-color: aqua;
 }
@@ -46,6 +49,7 @@ Išplėskime komponentą.
 Perduokime daugiau parametrų, pridėkime logikos, atvaizdavimo kodo, importuokime stiliaus failą. 
 
 ```javascript
+//FeedbackList.js
 import React from 'react';
 import './FeedbackList.css';
 
@@ -60,9 +64,10 @@ export default function FeedbackList({msg, version}) {
 }
 ```
 
-Dabar **App** komponente perduosime papildomą parametrą.
+Dabar **App** komponento viduje mūsų sukurtam komponentui perduosime papildomą parametrą.
 
 ```javascript
+//App.js
 <FeedbackList msg="my custom message" version={2}/>
 ```
 
