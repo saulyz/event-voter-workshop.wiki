@@ -6,8 +6,8 @@ Mums reikalingas sąrašas - Material UI [List](https://material-ui.com/componen
 
 Projekto `package.json` faile galime pasitikrinti, ar galime naudoti šią biblioteką. Ten yra nurodyta:
 
+> failas: `package.json`
 ```json
-//package.json
 "dependencies": {
     "@material-ui/core": "^4.5.1",
     "@material-ui/icons": "^4.5.1"
@@ -18,8 +18,8 @@ Taigi, panašiai importuosime visus šio karkaso komponentus.
 
 **FeedbackList.js** faile pasirašykime pradinę sąrašo struktūrą ir importuokime reikiamus komponentus.
 
+> failas: `src/components/FeedbackList.js`
 ```javascript
-//src/components/FeedbackList.js
 import React from 'react';
 import List from '@material-ui/core/List';
 import ListItem from '@material-ui/core/ListItem';
@@ -43,19 +43,21 @@ export default function FeedbackList() {
 
 **FeedbackList.css** failo turinį ištrinkite. Kol kas stiliaus nereikia.
 
-Tuo tarpu App.js komponento viduje pakoreguokite FeedbackList komponento naudojimą.
+Tuo tarpu **App** komponento viduje pakoreguokite **FeedbackList** komponento naudojimą.
 
+> failas: `src/App.js`
 ```javascript
-//src/App.js
 <FeedbackList/>
 ````
 
 ## 02.02 - komponentui ListItem pridedame ikoną
 
-Sąrašui pridėkime ikonėlę. Pamatysime, kad reikia pridėti ir daugiau su List susijusių Material UI elementų. Visas [ikonų sąrašas](https://material-ui.com/components/material-icons/).
+Sąrašui pridėkime vertinimo ikonėlę. 
 
+Pamatysime, kad reikia pridėti ir daugiau su ikonėle ir List susijusių Material UI elementų. Visas [ikonų sąrašas](https://material-ui.com/components/material-icons/).
+
+> failas: `src/components/FeedbackList.js`
 ```javascript
-//src/components/FeedbackList.js
 import React from 'react';
 import List from '@material-ui/core/List';
 import ListItem from '@material-ui/core/ListItem';
