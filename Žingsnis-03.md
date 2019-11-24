@@ -4,8 +4,8 @@
 
 **App** komponente sukurkime kintamąjį ir įrašykime demonstracinius duomenis.
 
+> failas: `src/App.js`
 ```javascript
-//src/App.js
 import React from 'react';
 import './App.css';
 
@@ -27,8 +27,8 @@ export default App;
 
 Komponente **FeedbackList** pasidarykime perduotų duomenų priėmimą.
 
+> failas: `src/components/FeedbackList.js`
 ```javascript
-//src/components/FeedbackList.js
 export default function FeedbackList({feedbackList = []}) {
   console.log(feedbackList);
   
@@ -42,8 +42,8 @@ Naršyklės konsolėje galime pamatyti, kad gavome masyvą, kuriame yra 2 objekt
 
 Masyvo elementams iteruoti naudosime [map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map) funkciją.
 
+> failas: `src/components/FeedbackList.js`
 ```javascript
-//src/components/FeedbackList.js
 export default function FeedbackList({feedbackList = []}) {
   return (
     <List>
@@ -71,8 +71,8 @@ Turėtume pamatyti, kad visi sąrašo elementai dabar yra vaizduojami pagal mūs
 
 Sukurkime naują failą  **ScoreIcon.js**, kuriame aprašysime komponentą.
 
+> failas: `src/components/ScoreIcon.js`
 ```javascript
-//src/components/ScoreIcon.js
 import React from 'react';
 import Avatar from '@material-ui/core/Avatar';
 import ThumbUpIcon from '@material-ui/icons/ThumbUp';
@@ -90,19 +90,19 @@ export default function ScoreIcon() {
 ```
 
 
-Prisidėkime **ScoreIcon** į **FeedbackList** komponentą
+Pridėkime **ScoreIcon** į komponento **FeedbackList** vidų.
 
+> failas: `src/components/FeedbackList.js`
 ```javascript
-//src/components/FeedbackList.js
 import ScoreIcon from './ScoreIcon';
 ```
 
-Komponente **FeedbackList** panaikinkime nebenaudojamus importus: Avatar, ThumbUpIcon.
+Komponente **FeedbackList** panaikinkime importus: Avatar, ThumbUpIcon, kurių nebenaudosime.
 
-ir atitinkamai pakeiskime šiame fragmente, kad vaizdavime naudotume **ScoreIcon**
+Ir atitinkamai pakeiskime šiame fragmente, kad vaizdavime naudotume jau **ScoreIcon**
 
+> failas: `src/components/FeedbackList.js`
 ```javascript
-//src/components/FeedbackList.js
 <ListItemAvatar>
   <ScoreIcon/>
 </ListItemAvatar>
@@ -110,8 +110,8 @@ ir atitinkamai pakeiskime šiame fragmente, kad vaizdavime naudotume **ScoreIcon
 
 **ScoreItem** komponente pridėkime daugiau logikos, kad galėtume pavaizduoti neigiamą vertinimą.
 
+> failas: `src/components/ScoreIcon.js`
 ```javascript
-//src/components/ScoreIcon.js
 import React from 'react';
 import Avatar from '@material-ui/core/Avatar';
 import ThumbUpIcon from '@material-ui/icons/ThumbUp';
@@ -147,8 +147,8 @@ export default function ScoreIcon({ score, onClick }) {
 
 Dabar pakoreguokime duomenis **App** komponente, kad būtų neigiamas vertinimas.
 
+> failas: `src/App.js`
 ```javascript
-//src/App.js
 const feedbackList = [
     { id: '01', name: 'Jonas', datetime: 'YYYY-MM-DD', score: 1, text: 'komentaras kaip vertina Jonas'},
     { id: '02', name: 'Aldona', datetime: 'YYYY-MM-DD', score: -1, text: 'komentaras kaip vertina Aldona'},
@@ -157,8 +157,8 @@ const feedbackList = [
 
 Ir **FeedbackList** viduje **ScoreIcon** komponentui perduokime vertinimo parametrą.
 
+> failas: `src/components/FeedbackList.js`
 ```javascript
-//src/components/FeedbackList.js
 <ScoreIcon score={feedback.score}/>
 ````
 
@@ -168,6 +168,7 @@ Aptarkime kas atlikta ir kokios papildomos galimybės realizuotos.
 
 
 ## Svarbūs momentai
+* initial prop value
 * props decomposition
 * [map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map) function
 * React array render using key prop
