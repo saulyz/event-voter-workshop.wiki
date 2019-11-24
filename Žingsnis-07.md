@@ -2,10 +2,11 @@
 
 ## 07.01 Dashboard pradžia
 
-Kataloge `src\components` sukurkime **Dashboard.js** komponentą. 
+Kataloge `src/components` sukurkime **Dashboard.js** komponentą. 
 
 Importuokime [Typography](https://material-ui.com/api/typography/). Ir aprašykime ką vaizduos komponentas.
 
+> failas: `src/components/Dashboard.js`
 ```javascript
 import React from 'react';
 import Typography from '@material-ui/core/Typography';
@@ -35,6 +36,7 @@ Kol kas sąmoningai praleidžiame `score` vaizdavimą.
 
 Susikurkime šio komponento stiliaus failą **Dashboard.css**, ir jame pridėkime taisykles.
 
+> failas: `src/components/Dashboard.css`
 ```css
 .dashboard {
   width: 100%;
@@ -50,20 +52,23 @@ Susikurkime šio komponento stiliaus failą **Dashboard.css**, ir jame pridėkim
 }
 ```
 
-Aprašę stilių, importuokime jį į **Dashboard.js**. Tam, šio komponento importų dalyje, reikia pridėti:
+Aprašę stilių, importuokime jį į **Dashboard.js**. Tam, pastarojo komponento importų dalyje, reikia pridėti:
 
+> failas: `src/components/Dashboard.js`
 ```javascript
 import './Dashboard.css';
 ```
 
-Belieka pridėti šį komponentą į **App.js**. Taigi, šio komponento importų dalyje pridėkime:
+Belieka pridėti šį komponentą į **App.js**. Taigi, **App** komponento importų dalyje pridėkime:
 
+> failas: `src/App.js`
 ```javascript
 import Dashboard from './components/Dashboard';
 ```
 
 ir render dalyje atitinkamoje vietoje pridėkime
 
+> failas: `src/App.js`
 ```javascript
 // ...
 <div className="main-content__right">
@@ -85,8 +90,9 @@ ir render dalyje atitinkamoje vietoje pridėkime
 
 Sukurkime komponentą, kuris Dashboard komponento viduje atvaizduos bendrą vertinimo rezultatą.
 
-Kataloge `src\components` sukurkime failą **DashboardScore.js**.
+Kataloge `src/components` sukurkime failą **DashboardScore.js**.
 
+> failas: `src/components/DashboardScore.js`
 ```javascript
 import React from 'react';
 import ScoreSeparatorIcon from '@material-ui/icons/Remove';
@@ -116,6 +122,7 @@ export default function DashboardScore() {
 
 Ten pat sukurkime stiliaus failą **DashboardScore.css** ir jame taisykles
 
+> failas: `src/components/DashboardScore.css`
 ```css
 .dashboard-score {
   display: flex;
@@ -141,6 +148,7 @@ Pridėkime sukurtą statinį komponentą **DashboardScore** į prieš tai sukurt
 
 Tai paprasta - importuojame komponentą ir pridedame į render. Atitinkamose  **Dashboard.js** vietose:
 
+> failas: `src/components/Dashboard.js`
 ```javascript
 // ...
 import DashboardScore from './DashboardScore';
