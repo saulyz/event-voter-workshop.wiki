@@ -6,6 +6,7 @@ Dažna praktika, kad vartotojo vardas yra saugomas naršyklės atmintyje. Naudos
 
 Komponente **AddFeedbackForm** viršuje po importais aprašykime konstantą 
 
+> failas: `src/AddFeedbackForm.js`
 ```javascript
 const DEFAULT_NAME = 'Anonymous';
 const NAME_STORAGE_KEY = 'author_name';
@@ -13,13 +14,16 @@ const NAME_STORAGE_KEY = 'author_name';
 
 Tada funkcijos `AddFeedbackForm` viduje pridėkime specialią React konstrukciją 
 
+> failas: `src/AddFeedbackForm.js`
 ```javascript
+// ...
 useEffect(() => {
   const name = localStorage.getItem(NAME_STORAGE_KEY)
   if (name) {
     setName(name);
   }
 }, [setName]);
+// ...
 ```
 
 `useEffect` efektas bus suvykdytas kai tik bus sukurtas komponentas ("componentDidMount").
@@ -30,7 +34,9 @@ Padarykime pakeitimus, kad būtų galima pakeisti ir išsaugoti vartotojo vardą
 
 Tam reiktų pakeisti `handleFormSubmit()` funkciją.
 
+> failas: `src/AddFeedbackForm.js`
 ```javascript
+// ...
 function handleFormSubmit() {
   onAddFeedback({
     score, 
@@ -41,6 +47,7 @@ function handleFormSubmit() {
     localStorage.setItem(NAME_STORAGE_KEY, name);
   }
 }
+// ...
 ```
 
 Dabar po formos patvirtinimo naršyklės atmintinėje bus įsimintas naujas vartotojo vardas.
