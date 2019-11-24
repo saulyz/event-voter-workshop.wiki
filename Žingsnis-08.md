@@ -4,6 +4,7 @@
 
 **DashboardScore** komponentui pridėkime galimybę gauti parametrus. O tada juos atitinkamai pavaizduokime render dalyje.
 
+> failas: `src/components/DashboardScore.js`
 ```javascript
 export default function DashboardScore({likes, dislikes, onLikeClick, onDislikeClick}) {
   return (
@@ -34,15 +35,15 @@ Dabar šiuos veiksmus atliksime tėviniame komponente, t.y. **Dashboard**.
 
 1) Taigi, **Dashboard** komponente pasidarykime galimybę gauti duomenis. 
 
-2) Ir naudodami filter bei map funkcijas (chaining principu) apskaičiuokime rezultatą. 
+2) Ir naudodami [filter](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter) funkciją apskaičiuokime rezultatą. 
 
 3) O tada perduokim kaip parametrus į **DashboardScore**.
 
+> failas: `src/components/Dashboard.js`
 ```javascript
 export default function Dashboard({feedbackList = []}){
-  const validScores = feedbackList.filter(f => f.score).map(f => f.score);
-  const likes = validScores.filter(score => score >= 0).length;
-  const dislikes = validScores.filter(score => score < 0).length;
+  const likes = feedbackList.filter(feedback => feedback.score > 0).length;
+  const dislikes = feedbackList.filter(feedback => feedback.score < 0).length;
 
   return (
   // ...
@@ -54,10 +55,13 @@ export default function Dashboard({feedbackList = []}){
 }
 ```
 
-**App** komponente turėdami visus pradinius duomenis, perduokime juos gilyn į **Dashboard**. (duomenys keliauja gilyn: App->Dashboard->DashboardScore)
+**App** komponente turėdami visus pradinius duomenis, perduokime juos gilyn į **Dashboard**. 
+
+(duomenys keliauja gilyn: App -> Dashboard -> DashboardScore)
 
 **App.js** render dalyje pakoreguokime 
 
+> failas: `src/App.js`
 ```javascript
 <Dashboard feedbackList={feedbackList}/>
 ```
