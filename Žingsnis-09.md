@@ -8,6 +8,7 @@ Tam, kad galėtume surinkti vartotojo įvedimo informaciją **AddFeedbackForm** 
 
 **AddFeedbackForm.js** pakeiskime React importą
 
+> failas: `src/AddFeedbackForm.js`
 ```javascript
 import React, { useEffect, useState } from 'react';
 ```
@@ -18,6 +19,7 @@ Tada komponento logikos kintamuosius bei funkcijas, kurios padėtų realizuoti U
 
 Pirmiausia - _vertinimo_ (`score`) reikšmei.
 
+> failas: `src/AddFeedbackForm.js`
 ```javascript
 export default function AddFeedbackForm({initialValues = {}}) {
   const [score, setScore] = useState(initialValues.score);
@@ -41,6 +43,7 @@ export default function AddFeedbackForm({initialValues = {}}) {
 
 Turėdami šias priemones (funkcijas ir kintamuosius), prijunkime į render dalį:
 
+> failas: `src/AddFeedbackForm.js`
 ```javascript
 // ...
 return (
@@ -74,6 +77,7 @@ Tuo pačiu principu turime realizuoti ir tekstinės informacijos - _vardo_ (`nam
 
 Sukurkime papildomas deklaracijas naudodami `useState`, kuri leistų keisti papildomus komponento būsenos kintamuosius. 
 
+> failas: `src/AddFeedbackForm.js`
 ```javascript
 const [name, setName] = useState(initialValues.name || '');
 const [text, setText] = useState(initialValues.text || '');
@@ -81,6 +85,7 @@ const [text, setText] = useState(initialValues.text || '');
 
 Tada render dalyje galime pridėti sąsajas: reikšmei rodyti, reikšmės pokyčio nustatymui:
 
+> failas: `src/AddFeedbackForm.js`
 ```javascript
 // ...
   <TextField
@@ -111,7 +116,7 @@ Mūsų atveju, **validacija** turėtų tikrinti ar yra įvestas vertinimas `scor
 
 Komponento **AddFeedbackForm** render dalyje pakeiskime prijungdami keletą naujų funkcijų:
 
-
+> failas: `src/AddFeedbackForm.js`
 ```javascript
 // ...
   <Button onClick={onCancel} color="default">
@@ -136,6 +141,7 @@ Funkcijos `onCancel` ir `handleFormSubmit` yra callback funkcijos.
 
 Dabar turėtume sukurti ir aprašyti funkcijas, kurias ką tik panaudojome. Taip pat pridedame galimybę komponentui gauti parametrus.
 
+> failas: `src/AddFeedbackForm.js`
 ```javascript
 export default function AddFeedbackForm({onCancel, onAddFeedback, initialValues = {}}) {
 // ...
@@ -156,11 +162,13 @@ Komponente **App** turime sukurti funckcijas, kurias perduodame į **AddFeedback
 
 Taigi, **App.js** komponente prisidėkime `useState`, kad galėtume turėti būsenos kintamąjį.
 
+> failas: `src/App.js`
 ```javascript
 import React, { useEffect, useState } from 'react';
 ```
 ir 
 
+> failas: `src/App.js`
 ```javascript
 function App() {
   const initialFeedbackList = [
@@ -190,6 +198,7 @@ function App() {
 
 Belieka, pakeisti render dalyje susiejimą:
 
+> failas: `src/App.js`
 ```javascript
 <AddFeedbackForm onCancel={cancelFeedback} onAddFeedback={addFeedback}/>
 ```
