@@ -17,7 +17,7 @@ export default function PageBox({ children }) {
 }
 ```
 
-Pridėkime stilius komponentui, tame pačiame `src/layout` kataloge sukurkime **PageBox.css**
+Pridėkime stilius komponentui - tame pačiame `src/layout` kataloge sukurkime **PageBox.css**
 
 ```css
 /*src/layout/PageBox.css*/
@@ -44,14 +44,15 @@ Stiliaus failą importuokime į **PageBox.js**.
 import './PageBox.css';
 ```
 
-Dabar panaudokime šį komponentą viduje **App**.
+Dabar panaudokime **PageBox** komponentą viduje **App**.
 
 ```javascript
 //src/App.js
 import PageBox from './layout/PageBox';
 ```
 
-Tada padarykime **komponentų kompoziciją**. Į PageBox komponento vidų įdėkime tariamą komponentą - tekstą "PageBox demo turinys".
+Tai kas daroma dabar vadinama **komponentų kompozicija**. 
+Į PageBox komponento vidų įdėkime tariamą komponentą - tekstą "PageBox demo turinys".
 
 ```javascript
 //src/App.js
