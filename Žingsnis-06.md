@@ -4,6 +4,7 @@
 
 Kataloge `src` sukurkime **AddFeedbackForm.js** komponentą.
 
+> failas: `src/AddFeedbackForm.js`
 ```javascript
 import React from 'react';
 
@@ -18,6 +19,7 @@ export default function AddFeedbackForm() {
 
 ir pridėkime jį į **App** komponentą
 
+> failas: `src/App.js`
 ```javascript
 import AddFeedbackForm from './AddFeedbackForm';
 
@@ -37,8 +39,9 @@ Galime pamatyti, kad PageBox bloke šalia komentarų rodomas naujas turinys.
 
 Tame pačiame komponente iš Material UI importuokime šiuos komponentus: [IconButton](https://material-ui.com/api/icon-button/), ThumbUpIcon, ThumbDownIcon, [TextField](https://material-ui.com/api/text-field/), [Button](https://material-ui.com/api/button/) ir pridėkime į render.
 
-Pridėjus minimalų komponentų kodą **AddFeedbackForm.js** komponentas atrodo taip:
+Pridėjus minimalų išvardintų komponentų kodą **AddFeedbackForm.js** komponentas atrodo taip:
 
+> failas: `src/AddFeedbackForm.js`
 ```javascript
 import React from 'react';
 import IconButton from '@material-ui/core/IconButton';
