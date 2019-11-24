@@ -5,6 +5,7 @@
 **App** komponente sukurkime kintamąjį ir įrašykime demonstracinius duomenis.
 
 ```javascript
+//src/App.js
 import React from 'react';
 import './App.css';
 
@@ -27,6 +28,7 @@ export default App;
 Komponente **FeedbackList** pasidarykime perduotų duomenų priėmimą.
 
 ```javascript
+//src/components/FeedbackList.js
 export default function FeedbackList({feedbackList}) {
   console.log(feedbackList);
   
@@ -41,6 +43,7 @@ Naršyklės konsolėje galime pamatyti, kad gavome masyvą, kuriame yra 2 objekt
 Masyvo elementams iteruoti naudosime [map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map) funkciją.
 
 ```javascript
+//src/components/FeedbackList.js
 export default function FeedbackList({feedbackList}) {
   return (
     <List>
@@ -69,6 +72,7 @@ Turėtume pamatyti, kad visi sąrašo elementai yra pagal mūsų duomenis Kol ka
 Sukurkime naują failą  **ScoreIcon.js**, kuriame aprašysime komponentą.
 
 ```javascript
+//src/components/ScoreIcon.js
 import React from 'react';
 import Avatar from '@material-ui/core/Avatar';
 import ThumbUpIcon from '@material-ui/icons/ThumbUp';
@@ -89,6 +93,7 @@ export default function ScoreIcon() {
 Prisidėkime **ScoreIcon** į **FeedbackList** komponentą
 
 ```javascript
+//src/components/FeedbackList.js
 import ScoreIcon from './ScoreIcon';
 ```
 
@@ -97,6 +102,7 @@ Komponente **FeedbackList** panaikinkime nebenaudojamus importus: Avatar, ThumbU
 ir atitinkamai pakeiskime šiame fragmente, kad vaizdavime naudotume **ScoreIcon**
 
 ```javascript
+//src/components/FeedbackList.js
 <ListItemAvatar>
   <ScoreIcon/>
 </ListItemAvatar>
@@ -105,6 +111,7 @@ ir atitinkamai pakeiskime šiame fragmente, kad vaizdavime naudotume **ScoreIcon
 **ScoreItem** komponente pridėkime daugiau logikos, kad galėtume pavaizduoti neigiamą vertinimą.
 
 ```javascript
+//src/components/ScoreIcon.js
 import React from 'react';
 import Avatar from '@material-ui/core/Avatar';
 import ThumbUpIcon from '@material-ui/icons/ThumbUp';
@@ -141,6 +148,7 @@ export default function ScoreIcon({ score, onClick }) {
 Dabar pakoreguokime duomenis **App** komponente, kad būtų neigiamas vertinimas.
 
 ```javascript
+//src/App.js
 const feedbackList = [
     { id: '01', name: 'Jonas', datetime: 'YYYY-MM-DD', score: 1, text: 'komentaras kaip vertina Jonas'},
     { id: '02', name: 'Aldona', datetime: 'YYYY-MM-DD', score: -1, text: 'komentaras kaip vertina Aldona'},
@@ -150,6 +158,7 @@ const feedbackList = [
 Ir **FeedbackList** viduje **ScoreIcon** komponentui perduokime vertinimo parametrą.
 
 ```javascript
+//src/components/FeedbackList.js
 <ScoreIcon score={feedback.score}/>
 ````
 
