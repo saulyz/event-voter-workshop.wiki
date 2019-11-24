@@ -162,7 +162,7 @@ Ir **FeedbackList** viduje **ScoreIcon** komponentui perduokime vertinimo parame
 <ScoreIcon score={feedback.score}/>
 ````
 
-Turėtumėte pamatyti, kad vertinimų sąrašo elementai atrodo skirtingai pagal duomenis.
+Turėtumėte pamatyti, kad vertinimų sąrašo elementai atrodo skirtingai ir atitinka mūsų duomenų masyvą.
 
 Aptarkime kas atlikta ir kokios papildomos galimybės realizuotos.
 
