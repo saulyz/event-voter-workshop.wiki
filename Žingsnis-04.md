@@ -4,8 +4,8 @@
 
 Sukurkime katalogą `src/layout`, o jame komponentą **PageBox.js**.
 
+> failas: `src/layout/PageBox.js`
 ```javascript
-//src/layout/PageBox.js
 import React from 'react';
 
 export default function PageBox({ children }) {
@@ -19,8 +19,8 @@ export default function PageBox({ children }) {
 
 Pridėkime stilius komponentui - tame pačiame `src/layout` kataloge sukurkime **PageBox.css**
 
+> failas: `src/layout/PageBox.css`
 ```css
-/*src/layout/PageBox.css*/
 .page-box {
   height: 100%;
   padding: 1em;
@@ -39,23 +39,24 @@ Pridėkime stilius komponentui - tame pačiame `src/layout` kataloge sukurkime *
 
 Stiliaus failą importuokime į **PageBox.js**.
 
+> failas: `src/layout/PageBox.js`
 ```javascript
-//src/layout/PageBox.js
 import './PageBox.css';
 ```
 
 Dabar panaudokime **PageBox** komponentą viduje **App**.
 
+
 ```javascript
-//src/App.js
 import PageBox from './layout/PageBox';
 ```
 
-Tai kas daroma dabar vadinama **komponentų kompozicija**. 
+Tai, kas daroma dabar, vadinama **komponentų kompozicija**. 
+
 Į PageBox komponento vidų įdėkime tariamą komponentą - tekstą "PageBox demo turinys".
 
+> failas: `src/App.js`
 ```javascript
-//src/App.js
 function App() {
   // ...
   return (
@@ -71,10 +72,10 @@ Galime matyti, kad tekstas vaizduojamas komponento viduje.
 
 ## 04.02 PageBox naudojimas layout
 
-**App** komponente pridėkime keletą PageBox ir į juos perkelkime kitus komponentus.
+**App** komponento vaizdavimo dalyje pridėkime keletą PageBox komponentų ir į juos perkelkime kitus komponentus.
 
+> failas: `src/App.js`
 ```javascript
-//src/App.js
 function App() {
   // ...
   return (
