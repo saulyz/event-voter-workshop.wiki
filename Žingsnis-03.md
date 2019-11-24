@@ -65,7 +65,7 @@ export default function FeedbackList({feedbackList}) {
 }
 ```
 
-Turėtume pamatyti, kad visi sąrašo elementai yra pagal mūsų duomenis Kol kas ignoravome `score` parametrą. 
+Turėtume pamatyti, kad visi sąrašo elementai dabar yra vaizduojami pagal mūsų turėtą duomenų masyvą. Kol kas ignoravome `score` parametrą, prie jo grįšime netrukus. 
 
 ## 03.03 - ScoreIcon
 
