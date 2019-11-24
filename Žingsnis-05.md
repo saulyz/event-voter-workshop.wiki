@@ -4,15 +4,17 @@
 
 **App** komponente importuokime normalizuotus stilius.
 
+> failas: `src/App.js`
 ```javascript
 import CssBaseline from '@material-ui/core/CssBaseline';
 ```
 
 Įr įterpkime šį komponentą į pačią render pradžią. Kad tai veiktų, reikalinga panaudoti `React.Fragment`.
 
+> failas: `src/App.js`
 ```javascript
 function App() {
-  // ankstesnis kodas
+  // ...
   return (
     <>
       <CssBaseline />
@@ -36,6 +38,7 @@ function App() {
 
 **App** komponento render dalyje išskaidykime PageBox komponentus į atskiras "turinio sekcijas".
 
+> failas: `src/App.js`
 ```javascript
 function App() {
   // ...
@@ -68,6 +71,7 @@ function App() {
 
 Tada **App.css** faile pridėkime stiliaus taisykles paminėtoms klasėms.
 
+> failas: `src/App.css`
 ```css
 body {
   background-color: #fafafa;
@@ -101,9 +105,12 @@ Pamatysime, kad didesniuose ekranuose sekcijos optimaliau užpildė ekraną, ta�
 
 ## 05.03 Responsive
 
-Toliau tęskime stiliaus papildymus **App.css**. Pridėkime 
+Toliau tęskime stiliaus papildymus **App.css**. Prie jau parašytų taisyklių pabaigoje pridėkime 
 
+> failas: `src/App.css`
 ```css
+/* ... */
+
 @media only screen and (max-width: 600px) {
   .main-content {
     height: 100%;
