@@ -2,8 +2,9 @@
 
 ## 11.01 VideoStream
 
-Kataloge `src\components` sukurkime komponentą **VideoStream.js**.
+Kataloge `src/components` sukurkime komponentą **VideoStream.js**.
 
+> failas: `src/components/VideoStream.js`
 ```javascript
 import React from 'react';
 
@@ -26,8 +27,9 @@ export default function VideoStream({videoUrl}) {
 }
 ```
 
-Ten pat sukurkime **VideoStream.css**, kuriame pridėkime stiliaus taisykles.
+Tame pačiame kataloge sukurkime **VideoStream.css**, čia pridėsime komponento stiliaus taisykles.
 
+> failas: `src/components/VideoStream.css`
 ```css
 .video-stream {
   display: flex;
@@ -47,12 +49,14 @@ Norint pavaizduoti jį programėlėje, reiktų pridėti į **App** komponente nu
 
 **App.js** viduje importuokime ką tik sukurtą komponentą.
 
+> failas: `src/App.js`
 ```javascript
 import VideoStream from './components/VideoStream';
 ```
 
 Tada render dalyje pridėkime jį ir priskirkime parametrą - Youtube Live transliacijos kodą (veiks ir tiesiog youtube video įrašo kodas)
 
+> failas: `src/App.js`
 ```javascript
 <div className="main-content__right">
   <div className="sub-section">
@@ -70,6 +74,7 @@ Tada render dalyje pridėkime jį ir priskirkime parametrą - Youtube Live trans
 
 `eventId` prisiskirkime App komponento viršuje prie pradinių reikšmių:
 
+> failas: `src/App.js`
 ```javascript
 const eventId = 'xwFMtkbumxM';
 ```
