@@ -56,33 +56,33 @@ Grafiškai tai galėtų atrodyti taip:
 Taigi dabar į šias sekcijas sudėkime savo `PageBox` komponentus.
 
 > failas: `src/App.js`
-```javascript
+```diff
 function App() {
   // ...
   return (
     <>
       <CssBaseline/>
-      <div className="main-content">
-        <div className="main-content__left">
-          <PageBox>
-            <FeedbackList feedbackList={feedbackList}/>
-          </PageBox>
-        </div>
-        <div className="main-content__right">
-          <div className="sub-section">
++      <div className="main-content">
++        <div className="main-content__left">
+           <PageBox>
+             <FeedbackList feedbackList={feedbackList}/>
+           </PageBox>
++        </div>
++        <div className="main-content__right">
++         <div className="sub-section">
             <PageBox>
               <VideoStream
                 videoUrl={`https://www.youtube.com/embed/${eventId}?controls=0`}
               />
             </PageBox>
-          </div>
-          <div className="sub-section">
-            <PageBox>
-              <h2>Renginio rezultatai</h2>
-            </PageBox>
-          </div>
-        </div>
-      </div>
++         </div>
++         <div className="sub-section">
+             <PageBox>
+               <h2>Renginio rezultatai</h2>
+             </PageBox>
++         </div>
++       </div>
++     </div>
     </>
   );
 }
@@ -114,7 +114,6 @@ body {
 }
 
 .sub-section {
-  height: 50%;
   width: 100%;
   overflow: scroll;
 }
@@ -130,7 +129,7 @@ Toliau tęskime stiliaus papildymus **App.css**. Prie jau parašytų taisyklių 
 ```css
 /* ... */
 
-@media only screen and (max-width: 600px) {
+@media only screen and (max-width: 768px) {
   .main-content {
     height: 100%;
     flex-direction: column;
@@ -138,15 +137,16 @@ Toliau tęskime stiliaus papildymus **App.css**. Prie jau parašytų taisyklių 
 
   .main-content__left {
     width: 100%;
-    overflow: scroll;
+    height: 190px;
   }
 
   .main-content__right {
-    height: 100%;
     width: 100%;
   }
 }
 ```
+
+> **SVARBU!** Tam, kad **VideoStream** komponentas tilptų mobile ekrane, turėtume sumažinti viršuje esančių komentarų skaičiaus rodymą. Būtent toks sprendimas ir yra realizuotas pastarajame CSS faile. Labiau pažengusieji galite atkreipti dėmesį, kad pagal aukščio pokytį prisitaiko ir `PageBox` komponentas.
 
 Dabar galime patikrinti, kad sumažintame ekrane mūsų turinys persitvarko ir sutelpa. Taigi, pritaikymas mobile veikia.
 
