@@ -66,24 +66,40 @@ Belieka pridėti šį komponentą į **App.js**. Taigi, **App** komponento impor
 import Dashboard from './components/Dashboard';
 ```
 
-ir render dalyje atitinkamoje vietoje pridėkime
+ir render dalyje atitinkamoje vietoje pakeiskime
 
 > failas: `src/App.js`
-```javascript
+```diff
+function App() {
 // ...
-<div className="main-content__right">
-  <div className="sub-section">
-    <PageBox>
-      <h2>Renginio informacija</h2>
-    </PageBox>
-  </div>
-  <div className="sub-section">
-    <PageBox>
-      <Dashboard/>
-    </PageBox>
-  </div>
-</div>
-// ...
+  return (
+    <>
+      <CssBaseline/>
+      <div className="main-content">
+        <div className="main-content__left">
+          <PageBox>
+            <FeedbackList feedbackList={feedbackList}/>
+          </PageBox>
+        </div>
+        <div className="main-content__right">
+          <div className="sub-section">
+            <PageBox>
+              <VideoStream
+                videoUrl={`https://www.youtube.com/embed/${eventId}?controls=0`}
+              />
+            </PageBox>
+          </div>
+          <div className="sub-section">
+            <PageBox>
+-              <h2>Renginio rezultatai</h2>
++              <Dashboard/>
+            </PageBox>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}
 ```
 
 ## 07.02 DashboardScore
@@ -97,6 +113,7 @@ Kataloge `src/components` sukurkime failą **DashboardScore.js**.
 import React from 'react';
 import ScoreSeparatorIcon from '@material-ui/icons/Remove';
 import ScoreIcon from './ScoreIcon';
+import './DashboardScore.css'
 
 export default function DashboardScore() {
   return (
@@ -146,17 +163,35 @@ Ten pat sukurkime stiliaus failą **DashboardScore.css** ir jame taisykles
 
 Pridėkime sukurtą statinį komponentą **DashboardScore** į prieš tai sukurtą **Dashboard**.
 
-Tai paprasta - importuojame komponentą ir pridedame į render. Atitinkamose  **Dashboard.js** vietose:
+Tai paprasta - importuojame komponentą ir pridedame į render. Atitinkamose  **Dashboard.js** vietose padarykime pakeitimus.
 
 > failas: `src/components/Dashboard.js`
-```javascript
-// ...
-import DashboardScore from './DashboardScore';
-// ...
-<div className="dashboard__event-score">
-  <DashboardScore/>
-</div>
-// ...
+```diff
+import React from 'react';
+import Typography from '@material-ui/core/Typography';
++import DashboardScore from './DashboardScore';
+import './Dashboard.css';
+
+export default function Dashboard(){
+  return (
+    <div className="dashboard">
+      <div className="dashboard__event-title">
+        <Typography component="h2" variant="h4" align="center">
+          MyLiveEvent
+        </Typography>
+      </div>
+      <div className="dashboard__event-description">
+        <Typography color="textSecondary" align="center">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+        </Typography>
+      </div>
+      <div className="dashboard__event-score">
+-       Event Score
++       <DashboardScore/>
+      </div>
+    </div>
+  );
+}
 ```
 
 ## Svarbūs momentai
