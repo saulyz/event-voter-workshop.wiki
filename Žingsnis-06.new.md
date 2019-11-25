@@ -43,9 +43,12 @@ Grafiškai tai galėtų atrodyti taip:
 |
 └── main-content
     └── main-content__left
+        └── ...
     └── main-content__right
         └── sub-section
+            └── ...
         └── sub-section
+            └── ...
 ```
 
 Taigi dabar į šias sekcijas sudėkime savo `PageBox` komponentus.
