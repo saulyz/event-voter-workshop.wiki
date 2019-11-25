@@ -29,7 +29,7 @@ Komponente **FeedbackList** pasidarykime perduotų duomenų priėmimą.
 
 > failas: `src/components/FeedbackList.js`
 ```javascript
-export default function FeedbackList({feedbackList = []}) {
+export default function FeedbackList({ feedbackList = [] }) {
   console.log(feedbackList);
   
   // ...
@@ -44,7 +44,7 @@ Masyvo elementams iteruoti naudosime [map](https://developer.mozilla.org/en-US/d
 
 > failas: `src/components/FeedbackList.js`
 ```javascript
-export default function FeedbackList({feedbackList = []}) {
+export default function FeedbackList({ feedbackList = [] }) {
   return (
     <List>
       {feedbackList.map(feedback => (
