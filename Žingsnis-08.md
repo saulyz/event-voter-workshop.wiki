@@ -27,6 +27,8 @@ export default function DashboardScore({likes, dislikes, onLikeClick, onDislikeC
 
 Po šio pakeitimo, niekas vizualiai nepasikeitė. Ir tai yra svarbu.
 
+Aptarkime, ką mes perdavėme ir kam visa tai galime panaudoti.
+
 ## 08.02 rezultato skaičiavimas Dashboard
 
 Kad komponentas **DashboardScore** parodytų teisingą rezultatą, iš kažkur turime jį gauti. Arba patys apskaičiuoti.
@@ -40,17 +42,29 @@ Dabar šiuos veiksmus atliksime tėviniame komponente, t.y. **Dashboard**.
 3) O tada perduokim kaip parametrus į **DashboardScore**.
 
 > failas: `src/components/Dashboard.js`
-```javascript
-export default function Dashboard({feedbackList = []}){
-  const likes = feedbackList.filter(feedback => feedback.score > 0).length;
-  const dislikes = feedbackList.filter(feedback => feedback.score < 0).length;
+```diff
+-export default function Dashboard(){
++export default function Dashboard({ feedbackList = [] }){
++  const likes = feedbackList.filter(feedback => feedback.score > 0).length;
++  const dislikes = feedbackList.filter(feedback => feedback.score < 0).length;
 
   return (
-  // ...
-    <div className="dashboard__event-score">
-      <DashboardScore likes={likes} dislikes={dislikes}/>
+    <div className="dashboard">
+      <div className="dashboard__event-title">
+        <Typography component="h2" variant="h4" align="center">
+          MyLiveEvent
+        </Typography>
+      </div>
+      <div className="dashboard__event-description">
+        <Typography color="textSecondary" align="center">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+        </Typography>
+      </div>
+      <div className="dashboard__event-score">
+-       <DashboardScore/>
++       <DashboardScore likes={likes} dislikes={dislikes}/>
+      </div>
     </div>
-  // ...
   );
 }
 ```
@@ -62,8 +76,9 @@ export default function Dashboard({feedbackList = []}){
 **App.js** render dalyje pakoreguokime 
 
 > failas: `src/App.js`
-```javascript
-<Dashboard feedbackList={feedbackList}/>
+```diff
+-<Dashboard/>
++<Dashboard feedbackList={feedbackList}/>
 ```
 
 Turėtumėte pastebėti, kad renginio vertinimo rezultatas pasikeitė. Jeigu norite **App.js** komponente galite papildyti masyvo `feedbackList` reikšmes, į kurias sureaguos mūsų prijungti komponentai.
