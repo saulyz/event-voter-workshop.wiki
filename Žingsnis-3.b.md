@@ -1,8 +1,10 @@
-Šiame žingsnyje pridėkime renginio video transliacijos vaizdavimo komponentą.
+Šiame žingsnyje pridėkime renginio video transliacijos vaizdavimo komponentą. 
+
+Tai turinys, kurį turėtume vertinti šios programėlės pagalba.
 
 ## 11.01 VideoStream
 
-Kataloge `src/components` sukurkime komponentą **VideoStream.js**.
+Kataloge `src/components` sukurkime komponentą **VideoStream.js** ir jo stiliaus failą **VideoStream.css**.
 
 > failas: `src/components/VideoStream.js`
 ```javascript
@@ -27,7 +29,7 @@ export default function VideoStream({videoUrl}) {
 }
 ```
 
-Tame pačiame kataloge sukurkime **VideoStream.css**, čia pridėsime komponento stiliaus taisykles.
+Pridėkime komponento stiliaus taisykles.
 
 > failas: `src/components/VideoStream.css`
 ```css
@@ -36,12 +38,6 @@ Tame pačiame kataloge sukurkime **VideoStream.css**, čia pridėsime komponento
   height: 100%;
   justify-content: center;
   align-items: center;
-}
-
-@media only screen and (max-width: 600px) {
-  .video-stream {
-    display: none;
-  }
 }
 ```
 
@@ -58,18 +54,15 @@ Tada render dalyje pridėkime jį ir priskirkime parametrą - Youtube Live trans
 
 > failas: `src/App.js`
 ```javascript
-<div className="main-content__right">
-  <div className="sub-section">
-    <PageBox>
-      <VideoStream
-        videoUrl={`https://www.youtube.com/embed/${eventId}?controls=0`}
-      />
-    </PageBox>
+// ...
+return (
+  <div>
+    <FeedbackList feedbackList={feedbackList}/>
+    <VideoStream
+      videoUrl={`https://www.youtube.com/embed/${eventId}?controls=0`}
+    />
   </div>
-
-  // Dashboard
-
-</div>
+);
 ```
 
 `eventId` prisiskirkime App komponento viršuje prie pradinių reikšmių:
@@ -81,7 +74,7 @@ const eventId = 'xwFMtkbumxM';
 
 Vėliau šis kintamasis turėtų būti nustatomas pagal unikalų renginį.
 
-Taigi, Renginio informacijos bloke yra rodomas Youtube video, kuris veikia įprastai, kaip ir Youtube.
+Taigi, dabar ekrane yra matomas Youtube video blokas.
 
 
 
