@@ -67,7 +67,7 @@ export default function FeedbackList({ feedbackList = [] }) {
 
 Turėtume pamatyti, kad visi sąrašo elementai dabar yra vaizduojami pagal mūsų turėtą duomenų masyvą. Kol kas ignoravome `score` parametrą, prie jo grįšime netrukus. 
 
-## 03.03 - ScoreIcon
+## 03.03 - statinis ScoreIcon
 
 Sukurkime naują failą  **ScoreIcon.js**, kuriame aprašysime komponentą.
 
@@ -107,6 +107,8 @@ Ir atitinkamai pakeiskime šiame fragmente, kad vaizdavime naudotume jau **Score
   <ScoreIcon/>
 </ListItemAvatar>
 ```
+
+## 03.04 - dinaminis ScoreIcon
 
 **ScoreItem** komponente pridėkime daugiau logikos, kad galėtume pavaizduoti neigiamą vertinimą.
 
