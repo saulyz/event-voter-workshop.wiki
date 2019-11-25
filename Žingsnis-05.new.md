@@ -1,6 +1,6 @@
 Šiame žingsnyje dėmesį skirsime programėlės layout, komponentų kompozicijai.
 
-## 04.01 PageBox
+## 05.01 PageBox
 
 Sukurkime katalogą `src/layout`, o jame komponentą **PageBox.js**.
 
@@ -60,17 +60,20 @@ Tai, kas daroma dabar, vadinama **komponentų kompozicija**.
 function App() {
   // ...
   return (
-      <div>
-        <FeedbackList feedbackList={feedbackList}/>
-        <PageBox>PageBox demo turinys</PageBox>
-      </div>
+    <div>
+      <FeedbackList feedbackList={feedbackList}/>
+      <VideoStream
+        videoUrl={`https://www.youtube.com/embed/${eventId}?controls=0`}
+      />
+      <PageBox>PageBox demo turinys</PageBox>
+    </div>
   );
 }
 ```
 
 Galime matyti, kad tekstas vaizduojamas komponento viduje.
 
-## 04.02 PageBox naudojimas layout
+## 05.02 PageBox naudojimas layout
 
 **App** komponento vaizdavimo dalyje pridėkime keletą PageBox komponentų ir į juos perkelkime kitus komponentus.
 
@@ -84,11 +87,11 @@ function App() {
           <FeedbackList feedbackList={feedbackList}/>
         </PageBox>
         <PageBox>
-          <h2>Renginio informacija</h2>
+          <VideoStream
+            videoUrl={`https://www.youtube.com/embed/${eventId}?controls=0`}
+          />
         </PageBox>
-        <PageBox>
-          <h2>Renginio rezultatai</h2>
-        </PageBox>
+        <PageBox>Renginio rezultatai</PageBox>
       </div>
   );
 }
