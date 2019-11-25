@@ -1,6 +1,6 @@
 Šiame žingsnyje sukursime prisitaikantį dizainą ("Responsive design") ir paruošime programėlę mobiliems bei staliniams įrenginiams.
 
-## 05.01 stiliaus normalizavimas
+## 06.01 stiliaus normalizavimas
 
 **App** komponente importuokime normalizuotus stilius.
 
@@ -17,26 +17,38 @@ function App() {
   // ...
   return (
     <>
-      <CssBaseline />
+      <CssBaseline/>
       <div>
         <PageBox>
           <FeedbackList feedbackList={feedbackList}/>
         </PageBox>
         <PageBox>
-          <h2>Renginio informacija</h2>
+          <VideoStream
+            videoUrl={`https://www.youtube.com/embed/${eventId}?controls=0`}
+          />
         </PageBox>
-        <PageBox>
-          <h2>Renginio rezultatai</h2>
-        </PageBox>
+        <PageBox>Renginio rezultatai</PageBox>
       </div>
     </>
   );
 }
 ```
 
-## 05.02 layout dalys
+## 06.02 layout dalys
 
 **App** komponento render dalyje išskaidykime PageBox komponentus į atskiras "turinio sekcijas".
+
+Grafiškai tai galėtų atrodyti taip:
+```
+|
+└── main-content
+    └── main-content__left
+    └── main-content__right
+        └── sub-section
+        └── sub-section
+```
+
+Taigi dabar į šias sekcijas sudėkime savo `PageBox` komponentus.
 
 > failas: `src/App.js`
 ```javascript
@@ -44,7 +56,7 @@ function App() {
   // ...
   return (
     <>
-      <CssBaseline />
+      <CssBaseline/>
       <div className="main-content">
         <div className="main-content__left">
           <PageBox>
@@ -54,7 +66,9 @@ function App() {
         <div className="main-content__right">
           <div className="sub-section">
             <PageBox>
-              <h2>Renginio informacija</h2>
+              <VideoStream
+                videoUrl={`https://www.youtube.com/embed/${eventId}?controls=0`}
+              />
             </PageBox>
           </div>
           <div className="sub-section">
@@ -103,7 +117,7 @@ body {
 
 Pamatysime, kad didesniuose ekranuose sekcijos optimaliau užpildė ekraną, tačiau mobiliuose įrenginiuose informacija netilptų. 
 
-## 05.03 Responsive
+## 06.03 Responsive
 
 Toliau tęskime stiliaus papildymus **App.css**. Prie jau parašytų taisyklių pabaigoje pridėkime 
 
