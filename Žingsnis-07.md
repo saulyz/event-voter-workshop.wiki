@@ -194,6 +194,34 @@ export default function Dashboard(){
 }
 ```
 
+## 07.03 responsive Dashboard
+
+Galime patikrinti, kad kai kuriuose mobile ekranuose mūsų sukurti elementai nelabai telpa.
+
+Problemą išspręsti galime naudodami CSS technikas. **Dashboard.css** faile prie esamų taisyklių pridėkime papildomai:
+
+> failas: `src/components/Dashboard.css`
+```css
+/* ... */
+@media only screen and (max-width: 550px) {
+  .dashboard {
+    padding: 0;
+  }
+
+  .dashboard__event-title h2 {
+    font-size: 1.5rem;
+  }
+
+  .dashboard__event-description p {
+    font-size: .8rem
+  }
+
+}
+```
+
+Po šio pakeitimo viskas atrodo geriau mažuose ekranuose.
+
+
 ## Svarbūs momentai
 * Turimo Komponento "ScoreIcon" pakartotinis panaudojimas (reuse)
 * [CSS BEM](http://getbem.com/introduction/)
