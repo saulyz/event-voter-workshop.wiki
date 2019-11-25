@@ -2,7 +2,7 @@
 
 Tai turinys, kurį turėtume vertinti šios programėlės pagalba.
 
-## 11.01 VideoStream
+## 04.01 VideoStream
 
 Kataloge `src/components` sukurkime komponentą **VideoStream.js** ir jo stiliaus failą **VideoStream.css**.
 
