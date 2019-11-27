@@ -146,7 +146,9 @@ Komponento **App** pradžioje pakeiskime React importo sakinį, kad galėtume na
 +import React, { useState } from "react";
 ``` 
 
-Turėdami galimybę per `useState` keisti būsenos reikšmes, parašykime paprastas logikos funkcijas:  `showFeedbackForm()` ir `hideFeedbackForm()`, kurios leis rodyti bei paslėps modalą.
+Sukurkime deklaraciją naudodami `useState`, kuri sukuria kintamąjį ir jo reikšmės keitimo funkciją. Taip galėsime išsaugoti komponento būsenas.
+
+Tada parašykime paprastas logikos funkcijas:  `showFeedbackForm()` ir `hideFeedbackForm()`, kurios leis rodyti bei paslėps modalą.
 
 > failas: `src/App.js`
 ```diff
