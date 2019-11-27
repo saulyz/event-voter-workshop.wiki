@@ -88,3 +88,4 @@ Aptarkime kas įvyko ir kaip tai veikia.
 * Component lifecycle (vėliau)
 * Adding style
 * Single root component, multiple root components
+* [Default function parameters](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Default_parameters)
