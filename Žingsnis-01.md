@@ -61,11 +61,14 @@ export default function FeedbackList({msg, version}) {
   return (
     <div className={classes}>
       <h1>My first component with {msg}</h1> 
-      <p>This is v.{version}</p>
+      {version && (
+        <p>This is v.{version}</p>
+      )}
     </div>
   );
 }
 ```
+Pastebėkite ar po šio pakeitimo viskas rodoma (`version` naudojame, bet neturime perduotos reikšmės).
 
 Dabar **App** komponento viduje mūsų sukurtam komponentui perduosime papildomą parametrą.
 
