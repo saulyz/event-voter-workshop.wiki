@@ -177,3 +177,4 @@ Aptarkime kas atlikta ir kokios papildomos galimybės realizuotos.
 * passing callbacks
 * style properties in JS, object structure
 * passing props deeper
+* [Default function parameters](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Default_parameters)
