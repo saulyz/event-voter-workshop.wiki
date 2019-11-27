@@ -67,4 +67,69 @@ export default function AddFeedbackForm({ onCancel, onSubmit }) {
 }
 ```
 
-## 10.02 vertinimo įvedimas
+## 10.02 vertinimo įvesties atvaizdavimas
+
+Panaudokime `useState` deklaraciją, kuri leistų keisti `score` būsenos kintamojo reikšmes.
+
+> failas: `src/components/AddFeedbackForm.js`
+```diff
+-import React from 'react';
++import React, { useState } from 'react';
+```
+
+Tada parašykime komponento logikos kintamuosius bei funkcijas, kurios padėtų realizuoti UI pasikeitimus.
+
+> failas: `src/components/AddFeedbackForm.js`
+```javascript
+export default function AddFeedbackForm({ onCancel, onSubmit, initialValues = {} }) {
+  
+  const [score, setScore] = useState(initialValues.score);
+
+  function handleLikeClick() {
+    setScore(1);
+  }
+
+  function handleDislikeClick() {
+    setScore(-1);
+  }
+
+  const likeClicked = score && score > 0;
+  const dislikeClicked = score && score < 0;
+
+  return (
+    // ...
+  );
+}
+```
+
+Tada render dalyje 
+> failas: `src/components/AddFeedbackForm.js`
+```diff
+// ...
+return (
+  // ...
+   <div>
+-    <IconButton color={undefined} aria-label="Like">
++    <IconButton 
++      aria-label="Like" 
++      color={likeClicked ? "primary" : undefined}
++      onClick={handleLikeClick}
++    >
+       <ThumbUpIcon />
+     </IconButton>
+-    <IconButton color={undefined} aria-label="Dislike">
++    <IconButton 
++      aria-label="Dislike" 
++      color={dislikeClicked ? "primary" : undefined}
++      onClick={handleDislikeClick}
++    >
+       <ThumbDownIcon />
+     </IconButton>
+   </div>
+   // ...
+);
+```
+
+Iš naujo atidarę modalą pamatysite, kad pasirinkus atitinkamą vertinimą jis nusispalvina "primary" spalva.
+
+## 10.03 tekstų įvesties atvaizdavimas
