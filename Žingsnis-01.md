@@ -42,6 +42,9 @@ Naršyklėje turėtumėte pamatyti, kad komponentas yra vaizduojamas, yra rodoma
 .Feedback-List {
   background-color: aqua;
 }
+.Feedback-List-2 {
+  border: 1px solid blue;
+}
 ```
 
 Išplėskime komponentą. 
