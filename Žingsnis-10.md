@@ -133,3 +133,72 @@ return (
 Iš naujo atidarę modalą pamatysite, kad pasirinkus atitinkamą vertinimą jis nusispalvina "primary" spalva.
 
 ## 10.03 tekstų įvesties atvaizdavimas
+
+Tuo pačiu principu turime realizuoti ir tekstinės informacijos - _vardo_ (`name`), _komentaro_ (`text`) įvedimą.
+
+Sukurkime papildomas deklaracijas naudodami `useState`, kuri leistų keisti papildomus komponento būsenos kintamuosius. Ir keletą pagalbinių funkcijų.
+
+> failas: `src/AddFeedbackForm.js`
+```diff
+export default function AddFeedbackForm({ onCancel, onSubmit, initialValues = {} }) {
+  
+  const [score, setScore] = useState(initialValues.score);
++ const [name, setName] = useState(initialValues.name || '');
++ const [text, setText] = useState(initialValues.text || '');
+
+  function handleLikeClick() {
+    setScore(1);
+  }
+
+  function handleDislikeClick() {
+    setScore(-1);
+  }
+
++ function onNameChange(event) {
++   setName(event.target.value);
++ }
+
++ function onTextChange(event) {
++   setText(event.target.value);
++ }
+
+  // ...
+
+  return (
+  // ...
+  );
+}
+```
+
+Tada render dalyje galime susieti funkcijas su reikšmėmis.
+
+> failas: `src/AddFeedbackForm.js`
+```diff
+// ...
+  <TextField
+    label="Name"
+    fullWidth
+    margin="normal"
++   value={name}
++   onChange={onNameChange}
+  />
+  <TextField
+    label="Your comments"
+    placeholder="Can add multiline text here"
+    multiline
+    fullWidth
+    margin="normal"
+    helperText="comments are optional"
++   value={text}
++   onChange={onTextChange}
+  />
+// ...
+```
+
+Po šio pakeitimo, komponentas **AddFeedbackForm** savo būsenos kintamuosiuose saugoja vartotojo įvestas reikšmes, tačiau jų niekur neperduoda. Tai sekantis žingsnis.
+
+## Svarbūs momentai
+* Accessibility - formos valdymas klaviatūra
+* [React hooks](https://reactjs.org/docs/hooks-intro.html)
+* Functional component
+* Events: onClick, onChange. [Event handlers in functional components](https://www.robinwieruch.de/react-function-component)
