@@ -1,61 +1,10 @@
-Šiame žingsnyje pertvarkykime UI, kad jis būtų patogesnis vartotojui.
+Šiame žingsnyje sukurkime vertinimo įvedimo modal langą ir susijusius elementus.
 
-## 10.01 formos perkėlimas į modal
+## 09.01 PageControls
 
-Komponentą **AddFeedbackForm** "apvilkime" dialogo langu (Modal).
+Kataloge `src/components` sukurkime naują komponentą **PageControls.js**.
 
-Importuokime [Dialog](https://material-ui.com/components/dialogs/) komponentus iš Material UI.
-
-> failas: `src/AddFeedbackForm.js`
-```javascript
-import Dialog from '@material-ui/core/Dialog';
-import DialogActions from '@material-ui/core/DialogActions';
-import DialogContent from '@material-ui/core/DialogContent';
-import DialogTitle from '@material-ui/core/DialogTitle';
-```
-
-Šiuos komponentus panaudokime render dalyje
-
-> failas: `src/AddFeedbackForm.js`
-```javascript
-// ...
-return (
-  <Dialog
-    open
-    onClose={onCancel}
-    aria-labelledby="form-dialog-title"
-    maxWidth="sm"
-    fullWidth={true}
-  >
-    <DialogTitle id="form-dialog-title">Add Feedback</DialogTitle>
-    <DialogContent>
-      <div>
-
-        // vertinimo ikonos
-
-      </div>
-
-      // tekstiniai įvedimo laukai
-
-    </DialogContent>
-    <DialogActions>
-
-      // mygtukai
-
-    </DialogActions>
-  </Dialog>
-);
-```
-
-Pamatysime, kad forma sėkmingai persikelia į dialogo modalą ir toliau veikia reikšmių įvedimas.
-
-Dabar reiktų realizuoti modalo atidarymo, uždarymo valdymą.
-
-## 10.02 PageControls
-
-Kataloge `src/layout` sukurkime naują komponentą **PageControls.js**.
-
-> failas: `src/layout/PageControls.js`
+> failas: `src/components/PageControls.js`
 ```javascript
 import Fab from '@material-ui/core/Fab';
 import AddIcon from '@material-ui/icons/Add';
@@ -63,10 +12,10 @@ import React from 'react';
 
 import './PageControls.css';
 
-export default function PageControls({ onOpenFeedbackForm }) {
+export default function PageControls({ buttonAction }) {
   return (
     <div className="page-controls">
-      <Fab color="primary" aria-label="add" onClick={onOpenFeedbackForm}>
+      <Fab color="primary" aria-label="add" onClick={buttonAction}>
         <AddIcon />
       </Fab>
     </div>
@@ -74,11 +23,11 @@ export default function PageControls({ onOpenFeedbackForm }) {
 }
 ```
 
-Callback funkciją `onOpenFeedbackForm` sukursime ir panaudosime vėliau. Ji bus suvykdoma paspaudus mygtuką.
+Callback funkciją `buttonAction` apibrėšime (sukursime) vėliau. Ji bus suvykdoma paspaudus mygtuką.
 
 Tame pačiame kataloge susikurkime **PageControls.css** ir jame pridėkime stiliaus taisykles:
 
-> failas: `src/layout/PageControls.css`
+> failas: `src/components/PageControls.css`
 ```css
 .page-controls {
   margin: 0;
@@ -96,13 +45,77 @@ App.js viduje pridėkime:
 
 > failas: `src/App.js`
 ```javascript
-import PageControls from './layout/PageControls';
+import PageControls from './components/PageControls';
 ```
 
 ir render dalies pačioje apačioje
 
 > failas: `src/App.js`
+```diff
+// ...
+return (
+  <>
+    <CssBaseline />
+    <div className="main-content">
+      // ...
+    </div>
++   <PageControls/>
+  </>
+);
+```
+
+Galime pastebėti, kad dešiniam apatiniam kampe atsirado apvalus mygtukas, kol kas jis nieko nedaro.
+
+
+## 09.02 vertinimo formos modal langas
+
+Kataloge `src/components` sukurkime naują komponentą **AddFeedbackForm.js**.
+
+Importuokime [Dialog](https://material-ui.com/components/dialogs/) komponentus iš Material UI.
+
+> failas: `src/components/AddFeedbackForm.js`
 ```javascript
+import React from 'react';
+import Dialog from '@material-ui/core/Dialog';
+import DialogActions from '@material-ui/core/DialogActions';
+import DialogContent from '@material-ui/core/DialogContent';
+import DialogTitle from '@material-ui/core/DialogTitle';
+
+export default function AddFeedbackForm() {
+  return (
+    <Dialog
+      open
+      aria-labelledby="form-dialog-title"
+      maxWidth="sm"
+      fullWidth={true}
+    >
+      <DialogTitle id="form-dialog-title">Add Feedback</DialogTitle>
+      <DialogContent>
+        <div>
+          *** Vertinimo forma ***
+        </div>
+      </DialogContent>
+      <DialogActions>
+        *** Valdymo mygtukai ***
+      </DialogActions>
+    </Dialog>
+  );
+}
+```
+
+Dabar šį komponentą pridėkime į **App**. 
+
+Importuokime komponentą.
+
+> failas: `src/App.js`
+```javascript
+import AddFeedbackForm from './components/AddFeedbackForm';
+``` 
+
+ir render dalies pačioje apačioje pridėkime
+
+> failas: `src/App.js`
+```diff
 // ...
 return (
   <>
@@ -111,64 +124,71 @@ return (
       // ...
     </div>
     <PageControls/>
++   <AddFeedbackForm/>
   </>
 );
 ```
 
-Galime pastebėti, kad dešiniam apatiniam kampe atsirado apvalus mygtukas, tačiau modalas su forma jį užstoja.
+Galime pamatyti, kad mūsų ekrane yra sėkmingai rodomas modal langas. Jo plotis keičiasi priklausomai nuo ekrano pločio.
 
-## 10.03 modalo atidarymas, uždarymas
+Dabar reiktų realizuoti modalo atidarymo, uždarymo valdymą.
 
-Kad galėtume **App** komponente kontruoliuoti modalo atidarymą, uždarymą ir atitinkamai vaizduoti elementus, reiktų vėl pasinaudoti būsenos kintamaisiais ir parašyti komponento logikos funkcijas.
+
+## 09.03 modalo atidarymas, uždarymas
+
+Kad galėtume **App** komponente kontruoliuoti modalo rodymą, reiktų pasinaudoti būsenos kintamaisiais ir parašyti atidarymo, uždarymo logikos funkcijas.
+
+Komponento **App** pradžioje pakeiskime React importo sakinį, kad galėtume naudoti būsenos kintamuosius.
 
 > failas: `src/App.js`
-```javascript
-const [feedbackFormVisible, setFeedbackFormVisible] = useState(false);
+```diff
+-import React from 'react';
++import React, { useState } from "react";
 ``` 
 
-Perkelkime `<AddFeedbackForm/>` į render pabaigą šalia susijusio komponento `<PageControls/>`.
-
-Tada apskliauskime `<AddFeedbackForm/>` logine sąlyga (JSX formato), kuri tikrintų ar rodyti šią formą.
+Turėdami galimybę per `useState` keisti būsenos reikšmes, parašykime paprastas logikos funkcijas:  `showFeedbackForm()` ir `hideFeedbackForm()`, kurios leis rodyti bei paslėps modalą.
 
 > failas: `src/App.js`
-```javascript
+```diff
+function App() {
+  // ...
+
++ const [feedbackFormVisible, setFeedbackFormVisible] = useState(false);
+
++ function hideFeedbackForm() {
++   setFeedbackFormVisible(false);
++ }
+
++ function showFeedbackForm() {
++   setFeedbackFormVisible(true);
++ }
+
+  return (
+  // ...
+  );
+}
+```
+
+Prijunkime šį funkcionalumą į render dalį:
+
+> failas: `src/App.js`
+```diff
 // ...
 return (
   <>
     // ...
-    <PageControls/>
-    {feedbackFormVisible && (
-      <AddFeedbackForm onCancel={cancelFeedback} onAddFeedback={addFeedback}/>
-    )}
+-   <PageControls/>
+-   <AddFeedbackForm/>
++   <PageControls buttonAction={showFeedbackForm}/>
++   {feedbackFormVisible && (
++     <AddFeedbackForm/>
++   )}
   </>
 );
 ```
 
-Kadangi `feedbackFormVisible` pradinė reikšmė nustatoma `false`, AddFeedbackForm komponentas neberodomas.
+Panaudojome JSX logiką render dalyje ir priklausomai nuo `feedbackFormVisible` reikšmės rodome modalą.
 
-Tęskime darbą **App.js** ir parašykime funkcijas `showFeedbackForm()` ir `hideFeedbackForm()`, kurios leis rodyti ir paslėps modalą. Ištrinkime funkciją `cancelFeedback()`, nes vietoj jos naudosime `hideFeedbackForm()`.
-
-> failas: `src/App.js`
-```javascript
-// ...
-function addFeedback(feedbackInput) {
-
-  // viskas lieka, tik prisideda uždarymas
-
-  hideFeedbackForm();
-};
-
-function hideFeedbackForm() {
-  setFeedbackFormVisible(false);
-}
-
-function showFeedbackForm(initialValues = {}) {
-  setFeedbackFormVisible(true);
-}
-// ...
-```
-
-Dabar šias funkcijas prijungime į render dalyje panaudotus `PageControls` ir `AddFeedbackForm`:
 
 > failas: `src/App.js`
 ```javascript
@@ -189,5 +209,7 @@ Dabar mūsų forma veikia: paspaudus mygtuką atsidaro modalas, paspaudus "Cance
 
 ## Svarbūs momentai
 * Programėlės pagrindinių duomenų (būsenų) saugojimo vieta
+* [React hooks](https://reactjs.org/docs/hooks-intro.html)
+* Functional component
 * Callback perdavimas child komponentams
 * Logika JSX
