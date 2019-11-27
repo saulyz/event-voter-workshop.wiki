@@ -181,7 +181,7 @@ return (
 -   <AddFeedbackForm/>
 +   <PageControls buttonAction={showFeedbackForm}/>
 +   {feedbackFormVisible && (
-+     <AddFeedbackForm/>
++     <AddFeedbackForm onCancel={hideFeedbackForm}/>
 +   )}
   </>
 );
@@ -189,22 +189,28 @@ return (
 
 Panaudojome JSX logiką render dalyje ir priklausomai nuo `feedbackFormVisible` reikšmės rodome modalą.
 
+Kad modalą uždarytume, turime pridėti galimybę perduoti funkcijas `onCancel`, `onSubmit` į **AddFeedbackForm**. Nes uždarymas inicijuojamas **AddFeedbackForm** viduje. 
 
-> failas: `src/App.js`
-```javascript
-// ...
-return (
-  <>
-    // ...
-    <PageControls onOpenFeedbackForm={showFeedbackForm}/>
-    {feedbackFormVisible && (
-      <AddFeedbackForm onCancel={hideFeedbackForm} onAddFeedback={addFeedback}/>
-    )}
-  </>
-);
+> failas: `src/components/AddFeedbackForm.js`
+```diff
+-export default function AddFeedbackForm() {
++export default function AddFeedbackForm({ onCancel, onSubmit }) {
+  return (
+    <Dialog
+      open
++     onClose={onCancel}
+      aria-labelledby="form-dialog-title"
+      maxWidth="sm"
+      fullWidth={true}
+    >
+      // ...
+    </Dialog>
+  );
+}
+
 ```
 
-Dabar mūsų forma veikia: paspaudus mygtuką atsidaro modalas, paspaudus "Cancel" arba modalo išorėje, užsidaro.
+Dabar mūsų modalas veikia tinkamai: paspaudus mygtuką atsidaro modalas, paspaudus modalo išorėje, užsidaro.
 
 
 ## Svarbūs momentai
