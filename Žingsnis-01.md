@@ -77,7 +77,7 @@ Dabar **App** komponento viduje mūsų sukurtam komponentui perduosime papildom�
 <FeedbackList msg="my custom message" version={2}/>
 ```
 
-Aptarkime kas įvyko ir kaip tai veikia.
+Atkreipkite dėmesį koks vaizdas gaunasi pridėjus `version` reikšmę. Paanalizuokite komponento **FeedbackList** kodą ir pabandykite suprasti kodėl.
 
 ## Svarbūs momentai
 
