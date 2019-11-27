@@ -8,6 +8,8 @@
 Šios dirbtuvės skirtos klausytojams, kurie siekia išmokti kurti dinamines vartotojo sąsajas ir turi praktines žinias apie web technologijas: HTML, CSS, JS.
 Jeigu jūsų bagaže yra keletas svetainių projektų, kuriuose naudojote JavaScript, galite jaustis drąsiai ir šiame.
 
+Galiausiai įsitikinkite ar pavyksta savarankiškai atlikti "Žingsnis 01" aprašytus veiksmus. Jeigu pavyko ir supratote, kaip tai veikia, -  sveikiname, ir iki pasimatymo mūsų dirbtuvėse ;).
+
 ### Naudojamos technologijos ir karkasai
 
 * Git
