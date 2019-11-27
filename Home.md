@@ -13,18 +13,19 @@ Jeigu jūsų bagaže yra keletas svetainių projektų, kuriuose naudojote JavaSc
 * Git
 * Node.js
 * React
-* Material UI (Material design)
+* Material UI (Material design framework for React)
 
 
 ## Pradžia
 
-Tam, kad nereikėtų paruošti programavimo aplinkos jūsų kompiuteryje, pasinaudosime CodeSandbox ir projektą pradėsime atverdami šią nuorodą - https://codesandbox.io/s/github/saulyz/event-voter-workshop. Tolimesnių parengimo žingsnių daryti nereikia.
+Tam, kad nereikėtų paruošti programavimo aplinkos jūsų kompiuteryje, pasinaudosime CodeSandbox ir projektą pradėsime atverdami šią nuorodą - https://codesandbox.io/s/github/saulyz/event-voter-workshop. Naudojantis CodeSandbox tolimesnių parengimo žingsnių daryti nereikia.
 
 Jeigu ketinate dirbti lokaliai, t.y. naudodami savo kompiuterio programinę įrangą ir resursus, atlikite šiuos žingsnius:
 1. Įdiegkite [Git](https://git-scm.com/downloads)
 2. Įdiegkite [Node.js](https://nodejs.org/en/download/)
 3. Komandinėje eilutėje įrašykite - `git clone git@github.com:saulyz/event-voter-workshop.git`
 4. Ir sukurtą katalogą atidarykite kodo redaktoriumi.
+5. Nepamirškite perskaityti readme.md ir pagal instrukciją pasileisti programėlės (prieš pradedant turi būti paleista).
 
 Kuriant frontend programėles rekomenduojama naudoti [Visual Studio Code](https://code.visualstudio.com/download) kodo redaktorių.
 
