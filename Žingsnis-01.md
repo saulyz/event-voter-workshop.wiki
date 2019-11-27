@@ -56,7 +56,7 @@ Perduokime daugiau parametrų, pridėkime logikos, atvaizdavimo kodo, importuoki
 import React from 'react';
 import './FeedbackList.css';
 
-export default function FeedbackList({msg, version}) {
+export default function FeedbackList({ msg, version = null }) {
   const classes = `Feedback-List Feedback-List-${version}`;
   return (
     <div className={classes}>
