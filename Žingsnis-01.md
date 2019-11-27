@@ -35,7 +35,7 @@ Naršyklėje turėtumėte pamatyti, kad komponentas yra vaizduojamas, yra rodoma
 
 ## 01.02 - sudėtingesnis komponentas
 
-**FeedbackList.css** faile sukurkime paprastą stiliaus taisyklę:
+**FeedbackList.css** faile sukurkime keletą paprastų stiliaus taisyklių:
 
 > failas: `src/components/FeedbackList.css`
 ```css
