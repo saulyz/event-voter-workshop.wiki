@@ -29,7 +29,7 @@ function App() {
   
   // ...
 ```
-Galima pabandyti į naršyklės adresą pridėti šį adresą - `http://localhost:3000/x7cQ3mrcKaY`. Matysime, kad tą padarius pasikeičia **VideoStream** komponento rodomas vaizdas, t.y. vertinamas renginys.
+Galima pabandyti į naršyklės adresą pridėti šį adresą - `http://localhost:3000/x7cQ3mrcKaY` arba `https://jusuadresas.csb.app/x7cQ3mrcKaY`. Matysime, kad tą padarius pasikeičia **VideoStream** komponento rodomas vaizdas, t.y. vertinamas renginys.
 
 
 ## 13.02 backend prijungimas, išsaugotų renginio vertinimų įkėlimas
@@ -169,3 +169,6 @@ function App() {
 Galime pastebėti, kad pridėjus naują vertinimą rezultatų komponentas kiek suvėluoja, tačiau tiek laiko reikia, kad informacija nukeliautų į serverį, ten būtų apskaičiuota, ir grįžtų atgal.
 
 Taigi, dabar programėlė dinamiška ir gali išsaugoti visą vertinimų istoriją.
+
+**DĖMESIO**
+Pakeiskite savo programėlės URL adresą į kitą, kuriame: `https://jusuadresas.csb.app/XXXXXXXXXXX` pažymėtoji dalis yra jūsų unikalus Youtube LiveStream kodas. Štai ir turite savo unikalų renginį, kurį galite kviesti vertinti bičiulius.
