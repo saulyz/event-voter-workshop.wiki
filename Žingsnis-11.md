@@ -123,6 +123,8 @@ Tada belieka render dalyje komponentui **AddFeedbackForm** perduoti `addFeedback
 
 **Sveikiname!** Pagrindinis vertinimo funkcionalumas yra realizuotas.
 
+Įvedus vertinimus, galite pamatyti kaip keičiasi **Dashboard** komponente vaizduojamas rezultatas.
+
 ## Svarbūs momentai
 * [React hooks](https://reactjs.org/docs/hooks-intro.html)
 * Callbacks
