@@ -202,3 +202,6 @@ Po šio pakeitimo, komponentas **AddFeedbackForm** savo būsenos kintamuosiuose 
 * [React hooks](https://reactjs.org/docs/hooks-intro.html)
 * Functional component
 * Events: onClick, onChange. [Event handlers in functional components](https://www.robinwieruch.de/react-function-component)
+
+---
+[SEKANTIS ŽINGSNIS &rarr;](https://github.com/saulyz/event-voter-workshop/wiki/%C5%BDingsnis-11)
