@@ -129,3 +129,6 @@ Tada belieka render dalyje komponentui **AddFeedbackForm** perduoti `addFeedback
 * [React hooks](https://reactjs.org/docs/hooks-intro.html)
 * Callbacks
 * [Update state for array variable](https://www.robinwieruch.de/react-state-array-add-update-remove)
+
+---
+[SEKANTIS ŽINGSNIS &rarr;](https://github.com/saulyz/event-voter-workshop/wiki/%C5%BDingsnis-12)
