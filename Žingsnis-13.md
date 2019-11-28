@@ -172,3 +172,6 @@ Taigi, dabar programėlė dinamiška ir gali išsaugoti visą vertinimų istorij
 
 **DĖMESIO**
 Pakeiskite savo programėlės URL adresą į kitą, kuriame: `https://jusuadresas.csb.app/XXXXXXXXXXX` pažymėtoji dalis yra jūsų unikalus Youtube LiveStream kodas. Štai ir turite savo unikalų renginį, kurį galite kviesti vertinti bičiulius.
+
+---
+[SEKANTIS ŽINGSNIS &rarr;](https://github.com/saulyz/event-voter-workshop/wiki/%C5%BDingsnis-14)
