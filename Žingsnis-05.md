@@ -102,3 +102,6 @@ function App() {
 ## Svarbūs momentai
 * React props children
 * Composition vs Inheritance
+
+---
+[SEKANTIS ŽINGSNIS &rarr;](https://github.com/saulyz/event-voter-workshop/wiki/%C5%BDingsnis-06)
