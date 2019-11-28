@@ -76,6 +76,7 @@ Vėliau šis kintamasis turėtų būti nustatomas pagal unikalų renginį.
 
 Taigi, dabar ekrane yra matomas Youtube video blokas.
 
-
+---
+[SEKANTIS ŽINGSNIS &rarr;](https://github.com/saulyz/event-voter-workshop/wiki/%C5%BDingsnis-05)
 
 
