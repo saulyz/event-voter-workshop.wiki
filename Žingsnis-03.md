@@ -180,4 +180,4 @@ Aptarkime kas atlikta ir kokios papildomos galimybės realizuotos.
 * [Default function parameters](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Default_parameters)
 
 ---
-[SEKANTIS ŽINGSNIS >](https://github.com/saulyz/event-voter-workshop/wiki/%C5%BDingsnis-04)
+[SEKANTIS ŽINGSNIS &rarr;](https://github.com/saulyz/event-voter-workshop/wiki/%C5%BDingsnis-04)
