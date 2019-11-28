@@ -156,3 +156,6 @@ Dabar galime patikrinti, kad sumažintame ekrane mūsų turinys persitvarko ir s
 * [CssBaseline](https://material-ui.com/components/css-baseline/) iš Material UI
 * Single root element / Fragment
 * CSS [media queries](https://developer.mozilla.org/en-US/docs/Web/CSS/Media_Queries/Using_media_queries)
+
+---
+[SEKANTIS ŽINGSNIS &rarr;](https://github.com/saulyz/event-voter-workshop/wiki/%C5%BDingsnis-07)
