@@ -226,3 +226,6 @@ Po šio pakeitimo viskas atrodo geriau mažuose ekranuose.
 * Turimo Komponento "ScoreIcon" pakartotinis panaudojimas (reuse)
 * [CSS BEM](http://getbem.com/introduction/)
 * named imports - `import ScoreSeparatorIcon from '@material-ui/icons/Remove';`
+
+---
+[SEKANTIS ŽINGSNIS &rarr;](https://github.com/saulyz/event-voter-workshop/wiki/%C5%BDingsnis-08)
