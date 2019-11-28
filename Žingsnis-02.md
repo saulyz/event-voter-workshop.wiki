@@ -90,5 +90,5 @@ export default function FeedbackList() {
 ## Svarbūs momentai
 
 * [Material UI karkasas](https://material-ui.com/)
-* named imports
-* props naudojimas Material komponentuose
+* [ES6 named imports](https://medium.com/@etherealm/named-export-vs-default-export-in-es6-affb483a0910)
+* [props naudojimas Material komponentuose](https://material-ui.com/api/list-item-text/)
