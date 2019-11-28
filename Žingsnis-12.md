@@ -64,3 +64,6 @@ Dabar po formos patvirtinimo naršyklės atmintinėje bus įsimintas naujas vart
 ## Svarbūs momentai
 * LocalStorage
 * React hooks - [useEffect](https://reactjs.org/docs/hooks-effect.html)
+
+---
+[SEKANTIS ŽINGSNIS &rarr;](https://github.com/saulyz/event-voter-workshop/wiki/%C5%BDingsnis-13)
