@@ -221,3 +221,6 @@ Dabar mūsų modalas veikia tinkamai: paspaudus mygtuką atsidaro modalas, paspa
 * Functional component
 * Callback perdavimas child komponentams
 * Logika JSX
+
+---
+[SEKANTIS ŽINGSNIS &rarr;](https://github.com/saulyz/event-voter-workshop/wiki/%C5%BDingsnis-10)
