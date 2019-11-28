@@ -178,3 +178,5 @@ Aptarkime kas atlikta ir kokios papildomos galimybės realizuotos.
 * style properties in JS, object structure
 * passing props deeper
 * [Default function parameters](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Default_parameters)
+
+[TOLIAU](https://github.com/saulyz/event-voter-workshop/wiki/%C5%BDingsnis-04)
