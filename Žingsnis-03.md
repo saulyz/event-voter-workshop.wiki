@@ -170,14 +170,13 @@ Aptarkime kas atlikta ir kokios papildomos galimybės realizuotos.
 
 
 ## Svarbūs momentai
-* initial prop value
-* props decomposition
+* default prop value - [default function parameters](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Default_parameters)
+* [destructuring props](https://medium.com/@lcriswell/destructuring-props-in-react-b1c295005ce0)
 * [map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map) function
-* React array render using key prop
+* [React array render using key prop](https://reactjs.org/docs/lists-and-keys.html#keys)
 * passing callbacks
 * style properties in JS, object structure
 * passing props deeper
-* [Default function parameters](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Default_parameters)
 
 ---
 [SEKANTIS ŽINGSNIS &rarr;](https://github.com/saulyz/event-voter-workshop/wiki/%C5%BDingsnis-04)
