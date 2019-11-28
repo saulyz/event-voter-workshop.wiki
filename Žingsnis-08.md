@@ -97,3 +97,6 @@ Vėliau šį sprendimą pakeisime. Aptarkime kodėl tai nėra gerai.
 * [chaining functions](https://medium.com/poka-techblog/simplify-your-javascript-use-map-reduce-and-filter-bd02c593cc2d)
 * arrow functions
 * komponentų kūrimas apsisaugant nuo klaidų - [Default function parameters](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Default_parameters)
+
+---
+[SEKANTIS ŽINGSNIS &rarr;](https://github.com/saulyz/event-voter-workshop/wiki/%C5%BDingsnis-09)
