@@ -2,22 +2,25 @@
 
 ## 06.01 stiliaus normalizavimas
 
-**App** komponente importuokime normalizuotus stilius.
-
-> failas: `src/App.js`
-```javascript
-import CssBaseline from '@material-ui/core/CssBaseline';
-```
+**App** komponente importuokime normalizuotus stilius iš **CssBaseline** ([CssBaseline](https://material-ui.com/components/css-baseline/)).
 
 Įr įterpkime šį komponentą į pačią render pradžią. Kad tai veiktų, reikalinga panaudoti `React.Fragment`.
 
 > failas: `src/App.js`
-```javascript
+```diff
+import React from 'react';
+import FeedbackList from './components/FeedbackList';
+import VideoStream from './components/VideoStream';
+import PageBox from './layout/PageBox';
++import CssBaseline from '@material-ui/core/CssBaseline';
+
+import './App.css';
+
 function App() {
   // ...
   return (
-    <>
-      <CssBaseline/>
++   <>
++     <CssBaseline/>
       <div>
         <PageBox>
           <FeedbackList feedbackList={feedbackList}/>
@@ -29,7 +32,7 @@ function App() {
         </PageBox>
         <PageBox>Renginio rezultatai</PageBox>
       </div>
-    </>
++   </>
   );
 }
 ```
@@ -88,13 +91,11 @@ function App() {
 }
 ```
 
-Tada **App.css** faile pridėkime stiliaus taisykles paminėtoms klasėms.
+Tada **App.css** prie jau parašytų taisyklių, pabaigoje pridėkime:
 
 > failas: `src/App.css`
 ```css
-body {
-  background-color: #fafafa;
-}
+/* ... */
 
 .main-content {
   height: 100vh;
@@ -123,7 +124,7 @@ Pamatysime, kad didesniuose ekranuose sekcijos optimaliau užpildė ekraną, ta�
 
 ## 06.03 Responsive
 
-Toliau tęskime stiliaus papildymus **App.css**. Prie jau parašytų taisyklių pabaigoje pridėkime 
+Toliau tęskime stiliaus papildymus **App.css**. Prie jau parašytų taisyklių pabaigoje pridėkime:
 
 > failas: `src/App.css`
 ```css
