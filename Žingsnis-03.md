@@ -5,20 +5,16 @@
 **App** komponente sukurkime kintamąjį ir įrašykime demonstracinius duomenis.
 
 > failas: `src/App.js`
-```javascript
-import React from 'react';
-import './App.css';
-
-import FeedbackList from './components/FeedbackList';
-
+```diff
 function App() {
-  const feedbackList = [
-    { id: '01', name: 'Jonas', datetime: 'YYYY-MM-DD', score: 1, text: 'komentaras kaip vertina Jonas'},
-    { id: '02', name: 'Aldona', datetime: 'YYYY-MM-DD', score: 1, text: 'komentaras kaip vertina Aldona'},
-  ];
++ const feedbackList = [
++   { id: '01', name: 'Jonas', datetime: 'YYYY-MM-DD', score: 1, text: 'komentaras kaip vertina Jonas'},
++   { id: '02', name: 'Aldona', datetime: 'YYYY-MM-DD', score: 1, text: 'komentaras kaip vertina Aldona'},
++ ];
   return (
       <div>
-        <FeedbackList feedbackList={feedbackList}/>
+-       <FeedbackList/>
++       <FeedbackList feedbackList={feedbackList}/>
       </div>
   );
 }
@@ -28,9 +24,10 @@ export default App;
 Komponente **FeedbackList** pasidarykime perduotų duomenų priėmimą.
 
 > failas: `src/components/FeedbackList.js`
-```javascript
-export default function FeedbackList({ feedbackList = [] }) {
-  console.log(feedbackList);
+```diff
+-export default function FeedbackList() {
++export default function FeedbackList({ feedbackList = [] }) {
++ console.log(feedbackList);
   
   // ...
 }
@@ -92,23 +89,44 @@ export default function ScoreIcon() {
 }
 ```
 
+Komponente **FeedbackList** panaikinkime importus: Avatar, ThumbUpIcon, kurių nebenaudosime, ir pridedame **ScoreIcon**.
 
-Pridėkime **ScoreIcon** į komponento **FeedbackList** vidų.
-
-> failas: `src/components/FeedbackList.js`
-```javascript
-import ScoreIcon from './ScoreIcon';
-```
-
-Komponente **FeedbackList** panaikinkime importus: Avatar, ThumbUpIcon, kurių nebenaudosime.
-
-Ir atitinkamai pakeiskime šiame fragmente, kad vaizdavime naudotume jau **ScoreIcon**
+Ir atitinkamai pakeiskime, kad render dalyje naudotume **ScoreIcon**.
 
 > failas: `src/components/FeedbackList.js`
-```javascript
-<ListItemAvatar>
-  <ScoreIcon/>
-</ListItemAvatar>
+```diff
+import React from 'react';
+import List from '@material-ui/core/';
+import ListItem from '@material-ui/core/ListItem';
+import ListItemText from '@material-ui/core/ListItemText';
+import ListItemAvatar from '@material-ui/core/ListItemAvatar';
+-import Avatar from '@material-ui/core/Avatar';
+-import ThumbUpIcon from '@material-ui/icons/ThumbUpIcon';
++import ScoreIcon from './ScoreIcon';
+
+import './FeedbackList.css';
+
+export default function FeedbackList({ feedbackList = [] }) {
+  return (
+    <List>
+      {feedbackList.map(feedback => (
+        <ListItem/>
+        <ListItem key={feedback.id}>
+          <ListItemAvatar>
+-           <Avatar>
+-             <ThumbUpIcon/>
+-           </Avatar>
++           <ScoreIcon/>
+          </ListItemAvatar>
+          <ListItemText
+            primary={feedback.name}
+            secondary={<> {feedback.datetime} / {feedback.text}</>}
+          />
+        </ListItem>
+      ))}
+    </List>
+  );
+}
 ```
 
 ## 03.04 - dinaminis ScoreIcon
