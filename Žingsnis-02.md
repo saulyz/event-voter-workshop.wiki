@@ -50,8 +50,9 @@ Tuo tarpu **App** komponento viduje importuokime **FeedbackList** komponentą ir
 > failas: `src/App.js`
 ```diff
 import React from 'react';
-import './App.css';
 +import FeedbackList from './components/FeedbackList';
+
+import './App.css';
 
 function App() {
   return (
