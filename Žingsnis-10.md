@@ -80,21 +80,22 @@ Panaudokime `useState` deklaraciją, kuri leistų keisti `score` būsenos kintam
 Tada parašykime komponento logikos kintamuosius bei funkcijas, kurios padėtų realizuoti UI pasikeitimus.
 
 > failas: `src/components/AddFeedbackForm.js`
-```javascript
-export default function AddFeedbackForm({ onCancel, onSubmit, initialValues = {} }) {
+```diff
+-export default function AddFeedbackForm({ onCancel, onSubmit }) {
++export default function AddFeedbackForm({ onCancel, onSubmit, initialValues = {} }) {
   
-  const [score, setScore] = useState(initialValues.score);
++ const [score, setScore] = useState(initialValues.score);
 
-  function handleLikeClick() {
-    setScore(1);
-  }
++ function handleLikeClick() {
++   setScore(1);
++ }
 
-  function handleDislikeClick() {
-    setScore(-1);
-  }
++ function handleDislikeClick() {
++   setScore(-1);
++ }
 
-  const likeClicked = score && score > 0;
-  const dislikeClicked = score && score < 0;
++ const likeClicked = score && score > 0;
++ const dislikeClicked = score && score < 0;
 
   return (
     // ...
@@ -108,24 +109,26 @@ Tada render dalyje
 // ...
 return (
   // ...
-   <div>
--    <IconButton color={undefined} aria-label="Like">
-+    <IconButton 
-+      aria-label="Like" 
-+      color={likeClicked ? "primary" : undefined}
-+      onClick={handleLikeClick}
-+    >
-       <ThumbUpIcon />
-     </IconButton>
--    <IconButton color={undefined} aria-label="Dislike">
-+    <IconButton 
-+      aria-label="Dislike" 
-+      color={dislikeClicked ? "primary" : undefined}
-+      onClick={handleDislikeClick}
-+    >
-       <ThumbDownIcon />
-     </IconButton>
-   </div>
+   <DialogContent>
+     <div>
+-      <IconButton color={undefined} aria-label="Like">
++      <IconButton 
++        aria-label="Like" 
++        color={likeClicked ? "primary" : undefined}
++        onClick={handleLikeClick}
++      >
+         <ThumbUpIcon />
+       </IconButton>
+-      <IconButton color={undefined} aria-label="Dislike">
++      <IconButton 
++        aria-label="Dislike" 
++        color={dislikeClicked ? "primary" : undefined}
++        onClick={handleDislikeClick}
++      >
+         <ThumbDownIcon />
+       </IconButton>
+     </div>
+     <TextField    
    // ...
 );
 ```
