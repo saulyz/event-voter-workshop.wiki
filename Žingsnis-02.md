@@ -16,14 +16,16 @@ Projekto `package.json` faile galime pasitikrinti, ar galime naudoti šią bibli
 
 Taigi, panašiai importuosime visus šio karkaso komponentus.
 
+Kataloge `src/components` sukurkime komponentą **FeedbackList.js**.
+
 **FeedbackList.js** faile pasirašykime pradinę sąrašo struktūrą ir importuokime reikiamus komponentus.
 
 > failas: `src/components/FeedbackList.js`
 ```javascript
 import React from 'react';
-import List from '@material-ui/core/List';
+import List from '@material-ui/core/';
 import ListItem from '@material-ui/core/ListItem';
-import ListItemText from '@material-ui/core/';
+import ListItemText from '@material-ui/core/ListItemText';
 
 import './FeedbackList.css';
 
@@ -43,11 +45,23 @@ export default function FeedbackList() {
 
 **FeedbackList.css** failo turinį ištrinkite. Kol kas stiliaus nereikia.
 
-Tuo tarpu **App** komponento viduje pakoreguokite **FeedbackList** komponento naudojimą.
+Tuo tarpu **App** komponento viduje importuokime **FeedbackList** komponentą ir pakoreguokite jo naudojimą.
 
 > failas: `src/App.js`
-```javascript
-<FeedbackList/>
+```diff
+import React from 'react';
+import './App.css';
++import FeedbackList from './components/FeedbackList';
+
+function App() {
+  return (
+      <div>
+-       Event voter APP
++       <FeedbackList msg="my custom message"/>
+      </div>
+  );
+}
+
 ````
 
 ## 02.02 - komponentui ListItem pridedame ikoną
@@ -57,14 +71,14 @@ Sąrašui pridėkime vertinimo ikonėlę.
 Pamatysime, kad reikia pridėti ir daugiau su ikonėle ir List susijusių Material UI elementų. Visas [ikonų sąrašas](https://material-ui.com/components/material-icons/).
 
 > failas: `src/components/FeedbackList.js`
-```javascript
+```diff
 import React from 'react';
 import List from '@material-ui/core/';
-import ListItem from '@material-ui/core/';
-import ListItemText from '@material-ui/core/';
-import ListItemAvatar from '@material-ui/core/';
-import Avatar from '@material-ui/core/';
-import ThumbUpIcon from '@material-ui/icons/';
+import ListItem from '@material-ui/core/ListItem';
+import ListItemText from '@material-ui/core/ListItemText';
++import ListItemAvatar from '@material-ui/core/ListItemAvatar';
++import Avatar from '@material-ui/core/Avatar';
++import ThumbUpIcon from '@material-ui/icons/ThumbUpIcon';
 
 import './FeedbackList.css';
 
@@ -72,11 +86,11 @@ export default function FeedbackList() {
   return (
     <List>
       <ListItem>
-        <ListItemAvatar>
-          <Avatar>
-            <ThumbUpIcon/>
-          </Avatar>
-        </ListItemAvatar>
++       <ListItemAvatar>
++         <Avatar>
++           <ThumbUpIcon/>
++         </Avatar>
++       </ListItemAvatar>
         <ListItemText
           primary="Vardas"
           secondary="informacinis tekstas"
