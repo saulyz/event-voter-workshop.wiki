@@ -47,29 +47,46 @@ Norint pavaizduoti jį programėlėje, reiktų pridėti į **App** komponente nu
 
 > failas: `src/App.js`
 ```javascript
-import VideoStream from './components/VideoStream';
+
 ```
 
 Tada render dalyje pridėkime jį ir priskirkime parametrą - Youtube Live transliacijos kodą (veiks ir tiesiog youtube video įrašo kodas)
 
 > failas: `src/App.js`
-```javascript
+```diff
+import React from 'react';
+import FeedbackList from './components/FeedbackList';
++import VideoStream from './components/VideoStream';
+
+import './App.css';
+
+function App() {
 // ...
-return (
-  <div>
-    <FeedbackList feedbackList={feedbackList}/>
-    <VideoStream
-      videoUrl={`https://www.youtube.com/embed/${eventId}?controls=0`}
-    />
-  </div>
-);
+  return (
+    <div>
+      <FeedbackList feedbackList={feedbackList}/>
++     <VideoStream
++       videoUrl={`https://www.youtube.com/embed/${eventId}?controls=0`}
++     />
+    </div>
+  );
+}
 ```
 
 `eventId` prisiskirkime App komponento viršuje prie pradinių reikšmių:
 
 > failas: `src/App.js`
-```javascript
-const eventId = 'xwFMtkbumxM';
+```diff
+// ...
+function App() {
+  const feedbackList = [
+    { id: '01', name: 'Jonas', datetime: 'YYYY-MM-DD', score: 1, text: 'komentaras kaip vertina Jonas'},
+    { id: '02', name: 'Aldona', datetime: 'YYYY-MM-DD', score: -1, text: 'komentaras kaip vertina Aldona'},
+  ];
++ const eventId = 'xwFMtkbumxM';
+
+  return (
+  // ...
 ```
 
 Vėliau šis kintamasis turėtų būti nustatomas pagal unikalų renginį.
