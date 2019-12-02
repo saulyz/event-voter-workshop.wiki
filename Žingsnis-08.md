@@ -12,15 +12,18 @@
     <div className="dashboard-score">
       <div className="dashboard-score__box">
 -       <h4 className="dashboard-score__scoreboard-item">0</h4>
+-       <ScoreIcon score={1}/>
 +       <h4 className="dashboard-score__scoreboard-item">{likes || 0}</h4>
-        <ScoreIcon score={1} onClick={onLikeClick}/>
++       <ScoreIcon score={1} onClick={onLikeClick}/>
       </div>
       <div className="dashboard-score__scoreboard-item">
         <ScoreSeparatorIcon />
       </div>
       <div className="dashboard-score__box">
-        <ScoreIcon score={-1} onClick={onDislikeClick}/>
-        <h4 className="dashboard-score__scoreboard-item">{dislikes || 0}</h4>
+-       <ScoreIcon score={-1}/>
+-       <h4 className="dashboard-score__scoreboard-item">0</h4>
++       <ScoreIcon score={-1} onClick={onDislikeClick}/>
++       <h4 className="dashboard-score__scoreboard-item">{dislikes || 0}</h4>
       </div>
     </div>
   );
@@ -79,8 +82,14 @@ Dabar šiuos veiksmus atliksime tėviniame komponente, t.y. **Dashboard**.
 
 > failas: `src/App.js`
 ```diff
--<Dashboard/>
-+<Dashboard feedbackList={feedbackList}/>
+// ...
+<div className="sub-section">
+  <PageBox>
+-   <Dashboard/>
++   <Dashboard feedbackList={feedbackList}/>
+  </PageBox>
+</div>
+// ...
 ```
 
 Turėtumėte pastebėti, kad renginio vertinimo rezultatas pasikeitė. Jeigu norite **App.js** komponente galite papildyti masyvo `feedbackList` reikšmes, į kurias sureaguos mūsų prijungti komponentai.
