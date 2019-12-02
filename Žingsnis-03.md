@@ -134,37 +134,27 @@ export default function FeedbackList({ feedbackList = [] }) {
 **ScoreItem** komponente pridėkime daugiau logikos, kad galėtume pavaizduoti neigiamą vertinimą.
 
 > failas: `src/components/ScoreIcon.js`
-```javascript
+```diff
 import React from 'react';
 import Avatar from '@material-ui/core/Avatar';
 import ThumbUpIcon from '@material-ui/icons/ThumbUp';
-import ThumbDownIcon from '@material-ui/icons/ThumbDown';
++import ThumbDownIcon from '@material-ui/icons/ThumbDown';
 
 export default function ScoreIcon({ score, onClick }) {
   if (!score) {
     return null;
   }
-  if (score >= 0) {
-    return (
-      <Avatar
-        variant="rounded"
-        onClick={onClick}
-        style={{ backgroundColor: '#a5d6a7' }}
-      >
-        <ThumbUpIcon />
-      </Avatar>
-    );
-  } else {
-    return (
-      <Avatar
-        variant="rounded"
-        onClick={onClick}
-        style={{ backgroundColor: '#ef9a9a' }}
-      >
-        <ThumbDownIcon />
-      </Avatar>
-    );
-  }
+  return (
+    <Avatar
+      variant="rounded"
+      onClick={onClick}
+-     style={{ backgroundColor: '#a5d6a7' }}
++     style={{ backgroundColor: (score > 0) ? '#a5d6a7' : '#ef9a9a' }}
+    >
+-     <ThumbUpIcon /> 
++     {(score > 0) ? <ThumbUpIcon /> : <ThumbDownIcon />} 
+    </Avatar>
+  );
 }
 ```
 
@@ -181,8 +171,13 @@ const feedbackList = [
 Ir **FeedbackList** viduje **ScoreIcon** komponentui perduokime vertinimo parametrą.
 
 > failas: `src/components/FeedbackList.js`
-```javascript
-<ScoreIcon score={feedback.score}/>
+```diff
+  // ...
+  <ListItemAvatar>
+-   <ScoreIcon/>  
++   <ScoreIcon score={feedback.score}/>
+  </ListItemAvatar>
+  // ...
 ````
 
 Turėtumėte pamatyti, kad vertinimų sąrašo elementai atrodo skirtingai ir atitinka mūsų duomenų masyvą.
