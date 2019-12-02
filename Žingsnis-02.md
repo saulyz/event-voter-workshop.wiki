@@ -57,7 +57,7 @@ function App() {
   return (
       <div>
 -       Event voter APP
-+       <FeedbackList msg="my custom message"/>
++       <FeedbackList/>
       </div>
   );
 }
