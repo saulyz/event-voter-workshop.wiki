@@ -33,24 +33,26 @@ Komponento **AddFeedbackForm** render dalyje pakeiskime prijungdami keletą nauj
 Tada komponento **AddFeedbackForm** viršuje pridėkime `handleFormSubmit()` funkciją.
 
 > failas: `src/components/AddFeedbackForm.js`
-```javascript
+```diff
 export default function AddFeedbackForm({ onCancel, onSubmit, initialValues = {} }) {
   // ...
-  // function handleLikeClick() {...}
-  // function handleDislikeClick() {...}
-  // function onNameChange(event) {...}
-  // function onTextChange(event) {...}
-
-  function handleFormSubmit() {
-    const DEFAULT_NAME = "Anonymous";
-    onSubmit({
-      score,
-      name: name || DEFAULT_NAME,
-      text
-    });
-  }
   
-  // ...
+  function handleDislikeClick() {
+    setScore(-1);
+  }
+
++ function handleFormSubmit() {
++   const DEFAULT_NAME = "Anonymous";
++   onSubmit({
++     score,
++     name: name || DEFAULT_NAME,
++     text
++   });
++ }
+  
+  const likeClicked = score && score > 0;
+  const dislikeClicked = score && score < 0;
+
   render (
     // ...
   );
