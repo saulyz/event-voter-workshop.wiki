@@ -58,7 +58,7 @@ Tai, kas daroma dabar, vadinama **komponentų kompozicija**.
 Į PageBox komponento vidų įdėkime tariamą komponentą - tekstą "PageBox demo turinys".
 
 > failas: `src/App.js`
-```javascript
+```diff
 function App() {
   // ...
   return (
@@ -67,7 +67,7 @@ function App() {
       <VideoStream
         videoUrl={`https://www.youtube.com/embed/${eventId}?controls=0`}
       />
-      <PageBox>PageBox demo turinys</PageBox>
++     <PageBox>PageBox demo turinys</PageBox>
     </div>
   );
 }
@@ -80,19 +80,19 @@ Galime matyti, kad tekstas vaizduojamas komponento viduje.
 **App** komponento vaizdavimo dalyje pridėkime keletą PageBox komponentų ir į juos perkelkime kitus komponentus.
 
 > failas: `src/App.js`
-```javascript
+```diff
 function App() {
   // ...
   return (
     <div>
-      <PageBox>
++     <PageBox>
         <FeedbackList feedbackList={feedbackList}/>
-      </PageBox>
-      <PageBox>
++     </PageBox>
++     <PageBox>
         <VideoStream
           videoUrl={`https://www.youtube.com/embed/${eventId}?controls=0`}
         />
-      </PageBox>
++     </PageBox>
       <PageBox>Renginio rezultatai</PageBox>
     </div>
   );
