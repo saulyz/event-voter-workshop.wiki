@@ -43,23 +43,26 @@ Naršyklės konsolėje galime pamatyti, kad gavome masyvą, kuriame yra 2 objekt
 Masyvo elementams iteruoti naudosime [map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map) funkciją.
 
 > failas: `src/components/FeedbackList.js`
-```javascript
+```diff
 export default function FeedbackList({ feedbackList = [] }) {
   return (
     <List>
-      {feedbackList.map(feedback => (
-        <ListItem key={feedback.id}>
++     {feedbackList.map(feedback => (
+-       <ListItem/>
++       <ListItem key={feedback.id}>
           <ListItemAvatar>
             <Avatar>
               <ThumbUpIcon/>
             </Avatar>
           </ListItemAvatar>
           <ListItemText
-            primary={feedback.name}
-            secondary={<> {feedback.datetime} / {feedback.text}</>}
+-           primary="Vardas"
+-           secondary="informacinis tekstas"
++           primary={feedback.name}
++           secondary={<> {feedback.datetime} / {feedback.text}</>}
           />
         </ListItem>
-      ))}
++     ))}
     </List>
   );
 }
