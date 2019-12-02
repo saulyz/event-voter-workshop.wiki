@@ -41,18 +41,18 @@ Pasinaudosime šiame projekte iš anksto sukurtu Firebase servisu. Tai:
 
 Pridėjus šį servisą, reiktų atlikti optimizaciją dėl vertinimo `score` skaičiavimo.
 
-Importuokime servisą.
-
-> failas: `src/App.js`
-```javascript
-// ...
-import * as feedbackStorage from './service/feedbackStorage';
-```
-
 Tada pridėkime papildomus funkcionalumus į **App** komponento logikos dalį.
 
 > failas: `src/App.js`
 ```diff
+// ...
+import AddFeedbackForm from './components/AddFeedbackForm';
++import * as feedbackStorage from './service/feedbackStorage';
+
+import './App.css';
+
+const DEFAULT_EVENT_ID = 'xwFMtkbumxM';
+
 function App() {
 - const initialFeedbackList = [];
 - const [feedbackList, setFeedbackList] = useState(initialFeedbackList);
