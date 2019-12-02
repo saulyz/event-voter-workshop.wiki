@@ -5,12 +5,14 @@
 **DashboardScore** komponentui pridėkime galimybę gauti parametrus. O tada juos atitinkamai pavaizduokime render dalyje.
 
 > failas: `src/components/DashboardScore.js`
-```javascript
-export default function DashboardScore({likes, dislikes, onLikeClick, onDislikeClick}) {
+```diff
+-export default function DashboardScore() {
++export default function DashboardScore({likes, dislikes, onLikeClick, onDislikeClick}) {
   return (
     <div className="dashboard-score">
       <div className="dashboard-score__box">
-        <h4 className="dashboard-score__scoreboard-item">{likes || 0}</h4>
+-       <h4 className="dashboard-score__scoreboard-item">0</h4>
++       <h4 className="dashboard-score__scoreboard-item">{likes || 0}</h4>
         <ScoreIcon score={1} onClick={onLikeClick}/>
       </div>
       <div className="dashboard-score__scoreboard-item">
