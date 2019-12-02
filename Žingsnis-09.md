@@ -41,27 +41,28 @@ Tame pačiame kataloge susikurkime **PageControls.css** ir jame pridėkime stili
 
 Šį komponentą reiktų panaudoti viduje **App**.
 
-App.js viduje pridėkime:
-
-> failas: `src/App.js`
-```javascript
-import PageControls from './components/PageControls';
-```
-
-ir render dalies pačioje apačioje
+App.js komponente padarykime pakeitimus:
 
 > failas: `src/App.js`
 ```diff
 // ...
-return (
-  <>
-    <CssBaseline />
-    <div className="main-content">
-      // ...
-    </div>
-+   <PageControls/>
-  </>
-);
+import Dashboard from './components/Dashboard';
++import PageControls from './components/PageControls';
+
+import './App.css';
+
+function App() {
+// ...
+  return (
+    <>
+      <CssBaseline />
+      <div className="main-content">
+        // ...
+      </div>
++     <PageControls/>
+    </>
+  );
+}
 ```
 
 Galime pastebėti, kad dešiniam apatiniam kampe atsirado apvalus mygtukas, kol kas jis nieko nedaro.
@@ -105,28 +106,27 @@ export default function AddFeedbackForm() {
 
 Dabar šį komponentą pridėkime į **App**. 
 
-Importuokime komponentą.
-
-> failas: `src/App.js`
-```javascript
-import AddFeedbackForm from './components/AddFeedbackForm';
-``` 
-
-ir render dalies pačioje apačioje pridėkime
-
 > failas: `src/App.js`
 ```diff
 // ...
-return (
-  <>
-    <CssBaseline />
-    <div className="main-content">
-      // ...
-    </div>
-    <PageControls/>
-+   <AddFeedbackForm/>
-  </>
-);
+import PageControls from './components/PageControls';
++import AddFeedbackForm from './components/AddFeedbackForm';
+
+import './App.css';
+
+function App() {
+// ...
+  return (
+    <>
+      <CssBaseline />
+      <div className="main-content">
+        // ...
+      </div>
+      <PageControls/>
++     <AddFeedbackForm/>
+    </>
+  );
+}
 ```
 
 Galime pamatyti, kad mūsų ekrane yra sėkmingai rodomas modal langas. Jo plotis keičiasi priklausomai nuo ekrano pločio.
