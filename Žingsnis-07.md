@@ -2,7 +2,7 @@
 
 ## 07.01 Dashboard pradžia
 
-Kataloge `src/components` sukurkime **Dashboard.js** komponentą. 
+Kataloge `src/components` sukurkime **Dashboard.js** komponentą ir tuščią jo stiliaus failą **Dashboard.css**. 
 
 Importuokime [Typography](https://material-ui.com/api/typography/). Ir aprašykime ką vaizduos komponentas.
 
@@ -10,6 +10,7 @@ Importuokime [Typography](https://material-ui.com/api/typography/). Ir aprašyki
 ```javascript
 import React from 'react';
 import Typography from '@material-ui/core/Typography';
+import './Dashboard.css';
 
 export default function Dashboard(){
   return (
@@ -34,7 +35,7 @@ export default function Dashboard(){
 
 Kol kas sąmoningai praleidžiame `score` vaizdavimą.
 
-Susikurkime šio komponento stiliaus failą **Dashboard.css**, ir jame pridėkime taisykles.
+Grįžkime į šio komponento stiliaus failą **Dashboard.css**, ir jame pridėkime taisykles.
 
 > failas: `src/components/Dashboard.css`
 ```css
@@ -52,52 +53,29 @@ Susikurkime šio komponento stiliaus failą **Dashboard.css**, ir jame pridėkim
 }
 ```
 
-Aprašę stilių, importuokime jį į **Dashboard.js**. Tam, pastarojo komponento importų dalyje, reikia pridėti:
+Belieka pridėti šį komponentą į **App.js**. Taigi, **App** komponento importų dalyje papildykime **Dashboard**.
 
-> failas: `src/components/Dashboard.js`
-```javascript
-import './Dashboard.css';
-```
-
-Belieka pridėti šį komponentą į **App.js**. Taigi, **App** komponento importų dalyje pridėkime:
-
-> failas: `src/App.js`
-```javascript
-import Dashboard from './components/Dashboard';
-```
-
-ir render dalyje atitinkamoje vietoje pakeiskime
+Ir render dalyje atitinkamoje vietoje pakeiskime:
 
 > failas: `src/App.js`
 ```diff
+// ...
+import CssBaseline from '@material-ui/core/CssBaseline';
++import Dashboard from './components/Dashboard';
+
+import './App.css';
+
 function App() {
 // ...
   return (
-    <>
-      <CssBaseline/>
-      <div className="main-content">
-        <div className="main-content__left">
-          <PageBox>
-            <FeedbackList feedbackList={feedbackList}/>
-          </PageBox>
-        </div>
-        <div className="main-content__right">
-          <div className="sub-section">
-            <PageBox>
-              <VideoStream
-                videoUrl={`https://www.youtube.com/embed/${eventId}?controls=0`}
-              />
-            </PageBox>
-          </div>
+    // ...
           <div className="sub-section">
             <PageBox>
 -              <h2>Renginio rezultatai</h2>
 +              <Dashboard/>
             </PageBox>
           </div>
-        </div>
-      </div>
-    </>
+    // ...
   );
 }
 ```
