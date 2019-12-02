@@ -101,6 +101,8 @@ export default function FeedbackList() {
 }
 ```
 
+Tikėtumėmės pamatyti stilizuotą sąrašo elementą. Tačiau ar viskas čia gerai?
+
 ## Svarbūs momentai
 
 * [Material UI karkasas](https://material-ui.com/)
