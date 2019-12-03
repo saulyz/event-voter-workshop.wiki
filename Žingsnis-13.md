@@ -142,7 +142,7 @@ Turėtume perdaryti rezultato skaičiavimą **Dashboard** komponente.
 
 Nuskaitymas iš serverio vėl veikia. Tačiau neveikia naujo vertinimo išsaugojimas.
 
-## 13.03 vertinimo išsaugojimas
+## 13.04 vertinimo išsaugojimas
 
 Turėtume pakeisti ir `addFeedback()` funkciją **App** komponente.
 
