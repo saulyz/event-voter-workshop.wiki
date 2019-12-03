@@ -10,6 +10,7 @@ Importuokime [Typography](https://material-ui.com/api/typography/). Ir aprašyki
 ```javascript
 import React from 'react';
 import Typography from '@material-ui/core/Typography';
+
 import './Dashboard.css';
 
 export default function Dashboard(){
@@ -84,13 +85,14 @@ function App() {
 
 Sukurkime komponentą, kuris Dashboard komponento viduje atvaizduos bendrą vertinimo rezultatą.
 
-Kataloge `src/components` sukurkime failą **DashboardScore.js**.
+Kataloge `src/components` sukurkime komponentą **DashboardScore.js** ir jo stilių **DashboardScore.css**.
 
 > failas: `src/components/DashboardScore.js`
 ```javascript
 import React from 'react';
 import ScoreSeparatorIcon from '@material-ui/icons/Remove';
 import ScoreIcon from './ScoreIcon';
+
 import './DashboardScore.css'
 
 export default function DashboardScore() {
@@ -115,7 +117,7 @@ export default function DashboardScore() {
 > **SVARBU !**
 > Kad nedarytume iš naujo tokių pačių ikonų, galime panaudoti turimą komponentą **ScoreIcon**. Jį sukūrėmė [03.03 žingsnyje](https://github.com/saulyz/event-voter-workshop/wiki/%C5%BDingsnis-03#0303---scoreicon). Jis gali turėti parametrus.
 
-Ten pat sukurkime stiliaus failą **DashboardScore.css** ir jame taisykles
+**DashboardScore.css** faile aprašykime stiliaus taisykles
 
 > failas: `src/components/DashboardScore.css`
 ```css
@@ -139,7 +141,7 @@ Ten pat sukurkime stiliaus failą **DashboardScore.css** ir jame taisykles
 }
 ```
 
-Pridėkime sukurtą statinį komponentą **DashboardScore** į prieš tai sukurtą **Dashboard**.
+Pridėkime sukurtą statinį komponentą **DashboardScore** į prieš tai sukurto komponento **Dashboard** vidų.
 
 Tai paprasta - importuojame komponentą ir pridedame į render. Atitinkamose  **Dashboard.js** vietose padarykime pakeitimus.
 
