@@ -142,6 +142,8 @@ Turėtume perdaryti rezultato skaičiavimą **Dashboard** komponente.
 
 Nuskaitymas iš serverio vėl veikia. Tačiau neveikia naujo vertinimo išsaugojimas.
 
+## 13.03 vertinimo išsaugojimas
+
 Turėtume pakeisti ir `addFeedback()` funkciją **App** komponente.
 
 > failas: `src/App.js`
@@ -167,6 +169,15 @@ function App() {
 ```
 
 Galime pastebėti, kad pridėjus naują vertinimą rezultatų komponentas kiek suvėluoja, tačiau tiek laiko reikia, kad informacija nukeliautų į serverį, ten būtų apskaičiuota, ir grįžtų atgal.
+
+Aptarkime kaip pasikeitė feedback būsenos saugojimas.
+
+funkcijų iškvietimo tvarka ir perduodami duomenys:
+```
+handleFormSubmit() {sukūrėme objektą} -> onSubmit(objektas) -> 
+-> addFeedback(objektas) {objektą perduodam į feedbackStorage.addFeedback} ->
+-> feedbackStorage.listenForListChanges() {objektą perduoda į setFeedbackList} -> nustatoma nauja būsena
+```
 
 Taigi, dabar programėlė dinamiška ir gali išsaugoti visą vertinimų istoriją.
 
