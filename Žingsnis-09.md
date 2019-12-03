@@ -191,7 +191,7 @@ return (
 
 Panaudojome JSX logiką render dalyje ir priklausomai nuo `feedbackFormVisible` reikšmės rodome modalą.
 
-Kad modalą uždarytume, turime pridėti galimybę perduoti funkcijas `onCancel`, `onSubmit` į **AddFeedbackForm**. Nes uždarymas inicijuojamas **AddFeedbackForm** viduje. 
+Kad modalą uždarytume, turime pridėti galimybę perduoti funkcijas `onCancel`, `onSubmit` į **AddFeedbackForm**. Nes uždarymas inicijuojamas **AddFeedbackForm** viduje - žr. `onClose` [Dialog savybė](https://material-ui.com/components/dialogs/#simple-dialogs). 
 
 > failas: `src/components/AddFeedbackForm.js`
 ```diff
