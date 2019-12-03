@@ -16,7 +16,7 @@ Projekto `package.json` faile galime pasitikrinti, ar galime naudoti šią bibli
 
 Taigi, panašiai importuosime visus šio karkaso komponentus.
 
-Kataloge `src/components` sukurkime komponentą **FeedbackList.js**.
+Kataloge `src/components` sukurkime komponentą **FeedbackList.js** ir jo stiliaus failą **FeedbackList.css**.
 
 **FeedbackList.js** faile pasirašykime pradinę sąrašo struktūrą ir importuokime reikiamus komponentus.
 
@@ -42,8 +42,6 @@ export default function FeedbackList() {
   );
 }
 ```
-
-**FeedbackList.css** failo turinį ištrinkite. Kol kas stiliaus nereikia.
 
 Tuo tarpu **App** komponento viduje importuokime **FeedbackList** komponentą ir pakoreguokite jo naudojimą.
 
