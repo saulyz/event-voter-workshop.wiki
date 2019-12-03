@@ -20,7 +20,10 @@ Kad pamatytume jį programėlėje, reiktų jį importuoti ir pridėti į App.js 
 
 > failas: `src/App.js`
 ```javascript
+import React from 'react';
 import FeedbackList from './components/FeedbackList';
+
+import './App.css';
 
 function App() {
   return (
@@ -29,6 +32,7 @@ function App() {
       </div>
   );
 }
+export default App;
 ```
 
 Naršyklėje turėtumėte pamatyti, kad komponentas yra vaizduojamas, yra rodomas perduotas parametras.
@@ -54,6 +58,7 @@ Perduokime daugiau parametrų, pridėkime logikos, atvaizdavimo kodo, importuoki
 > failas: `src/components/FeedbackList.js`
 ```javascript
 import React from 'react';
+
 import './FeedbackList.css';
 
 export default function FeedbackList({ msg, version = null }) {
@@ -73,8 +78,11 @@ Pastebėkite ar po šio pakeitimo viskas rodoma (`version` naudojame, bet neturi
 Dabar **App** komponento viduje mūsų sukurtam komponentui perduosime papildomą parametrą.
 
 > failas: `src/App.js`
-```javascript
-<FeedbackList msg="my custom message" version={2}/>
+```diff
+// ..
+-<FeedbackList msg="my custom message"/>
++<FeedbackList msg="my custom message" version={2}/>
+// ..
 ```
 
 Atkreipkite dėmesį koks vaizdas gaunasi pridėjus `version` reikšmę. Paanalizuokite komponento **FeedbackList** kodą ir pabandykite suprasti kodėl.
