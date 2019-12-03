@@ -122,6 +122,12 @@ Tada belieka render dalyje komponentui **AddFeedbackForm** perduoti `addFeedback
     )}
 // ...
 ```
+funkcijų iškvietimo tvarka ir perduodami duomenys:
+
+```
+handleFormSubmit() {sukūrėme objektą} -> onSubmit(objektas) -> 
+-> addFeedback(objektas) {objektą pridedam į feedbacklist}
+```
 
 **Sveikiname!** Pagrindinis vertinimo funkcionalumas yra realizuotas.
 
