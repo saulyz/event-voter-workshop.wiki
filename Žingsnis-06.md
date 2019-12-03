@@ -65,6 +65,7 @@ function App() {
   return (
     <>
       <CssBaseline/>
+-     <div>
 +      <div className="main-content">
 +        <div className="main-content__left">
            <PageBox>
@@ -85,7 +86,7 @@ function App() {
              </PageBox>
 +         </div>
 +       </div>
-+     </div>
+      </div>
     </>
   );
 }
