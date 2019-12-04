@@ -159,16 +159,6 @@ import ThumbUpIcon from '@material-ui/icons/ThumbUp';
 }
 ```
 
-Dabar pakoreguokime duomenis **App** komponente, kad būtų neigiamas vertinimas.
-
-> failas: `src/App.js`
-```javascript
-const feedbackList = [
-    { id: '01', name: 'Jonas', datetime: 'YYYY-MM-DD', score: 1, text: 'komentaras kaip vertina Jonas'},
-    { id: '02', name: 'Aldona', datetime: 'YYYY-MM-DD', score: -1, text: 'komentaras kaip vertina Aldona'},
-  ];
-````
-
 Ir **FeedbackList** viduje **ScoreIcon** komponentui perduokime vertinimo parametrą.
 
 > failas: `src/components/FeedbackList.js`
@@ -179,6 +169,16 @@ Ir **FeedbackList** viduje **ScoreIcon** komponentui perduokime vertinimo parame
 +   <ScoreIcon score={feedback.score}/>
   </ListItemAvatar>
   // ...
+````
+
+Dabar pakoreguokime duomenis **App** komponente, kad turėtume ir neigiamą vertinimą.
+
+> failas: `src/App.js`
+```javascript
+const feedbackList = [
+    { id: '01', name: 'Jonas', datetime: 'YYYY-MM-DD', score: 1, text: 'komentaras kaip vertina Jonas'},
+    { id: '02', name: 'Aldona', datetime: 'YYYY-MM-DD', score: -1, text: 'komentaras kaip vertina Aldona'},
+  ];
 ````
 
 Turėtumėte pamatyti, kad vertinimų sąrašo elementai atrodo skirtingai ir atitinka mūsų duomenų masyvą.
