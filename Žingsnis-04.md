@@ -45,11 +45,6 @@ Norint pavaizduoti jį programėlėje, reiktų pridėti į **App** komponente nu
 
 **App.js** viduje importuokime ką tik sukurtą komponentą.
 
-> failas: `src/App.js`
-```javascript
-
-```
-
 Tada render dalyje pridėkime jį ir priskirkime parametrą - Youtube Live transliacijos kodą (veiks ir tiesiog youtube video įrašo kodas)
 
 > failas: `src/App.js`
