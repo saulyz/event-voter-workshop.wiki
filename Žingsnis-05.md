@@ -2,7 +2,7 @@
 
 ## 05.01 PageBox
 
-Sukurkime katalogą `src/layout`, o jame komponentą **PageBox.js**.
+Kataloge `src/layout` sukurkime komponentą **PageBox.js**.
 
 > failas: `src/layout/PageBox.js`
 ```javascript
@@ -55,7 +55,7 @@ import PageBox from './layout/PageBox';
 
 Tai, kas daroma dabar, vadinama **komponentų kompozicija**. 
 
-Į PageBox komponento vidų įdėkime tariamą komponentą - tekstą "PageBox demo turinys".
+Į PageBox komponento vidų įdėkime tariamą komponentą - tiesiog paprastą tekstą "PageBox demo turinys".
 
 > failas: `src/App.js`
 ```diff
