@@ -90,7 +90,7 @@ Atkreipkite dėmesį koks vaizdas gaunasi pridėjus `version` reikšmę. Paanali
 ## Svarbūs momentai
 
 * import, export
-* Functional components; Class components
+* [Functional components; Class components](https://medium.com/@Zwenza/functional-vs-class-components-in-react-231e3fbd7108)
 * JSX in React render; Single, multiline JSX; Interpolation
 * Props; Props object decomposition
 * Component lifecycle (vėliau)
