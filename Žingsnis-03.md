@@ -101,7 +101,7 @@ import ListItem from '@material-ui/core/ListItem';
 import ListItemText from '@material-ui/core/ListItemText';
 import ListItemAvatar from '@material-ui/core/ListItemAvatar';
 -import Avatar from '@material-ui/core/Avatar';
--import ThumbUpIcon from '@material-ui/icons/ThumbUpIcon';
+-import ThumbUpIcon from '@material-ui/icons/ThumbUp';
 +import ScoreIcon from './ScoreIcon';
 
 import './FeedbackList.css';
