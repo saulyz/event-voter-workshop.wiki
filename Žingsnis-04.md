@@ -41,7 +41,7 @@ Pridėkime komponento stiliaus taisykles.
 }
 ```
 
-Norint pavaizduoti jį programėlėje, reiktų pridėti į **App** komponente numatytą `PageBox` vietą.
+Norint pavaizduoti jį programėlėje, reiktų pridėti į **App** komponentą.
 
 **App.js** viduje importuokime ką tik sukurtą komponentą.
 
