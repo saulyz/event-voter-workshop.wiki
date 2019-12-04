@@ -1,5 +1,9 @@
 Šiame žingsnyje pradėsime naudoti karkasą "Material UI" ir perdarysime statišką FeedbackList komponentą, kad galėtume pavaizduoti vertinimų srautą.
 
+
+> DĖMESIO. Šis žingsnis nepriklauso nuo prieš tai buvusiojo. Laikykime, kad pradedame dirbti nuo švarios pradinės aplinkos
+
+
 ## 02.01 - pradinis paprastas List
 
 Mums reikalingas sąrašas - Material UI [List](https://material-ui.com/components/lists/).
@@ -77,7 +81,7 @@ import ListItem from '@material-ui/core/ListItem';
 import ListItemText from '@material-ui/core/ListItemText';
 +import ListItemAvatar from '@material-ui/core/ListItemAvatar';
 +import Avatar from '@material-ui/core/Avatar';
-+import ThumbUpIcon from '@material-ui/icons/ThumbUpIcon';
++import ThumbUpIcon from '@material-ui/icons/ThumbUp';
 
 import './FeedbackList.css';
 
