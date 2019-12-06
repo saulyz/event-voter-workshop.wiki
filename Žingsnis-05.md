@@ -2,7 +2,7 @@
 
 ## 05.01 PageBox
 
-Kataloge `src/layout` sukurkime komponentą **PageBox.js**.
+Kataloge `src/layout` sukurkime naują komponentą **PageBox.js**.
 
 > failas: `src/layout/PageBox.js`
 ```javascript
