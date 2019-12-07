@@ -64,7 +64,7 @@ function App() {
       </div>
   );
 }
-
+export default App;
 ````
 
 ## 02.02 - komponentui ListItem pridedame ikoną
