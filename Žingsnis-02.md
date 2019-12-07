@@ -111,3 +111,6 @@ Tikėtumėmės pamatyti stilizuotą sąrašo elementą. Tačiau ar viskas čia g
 * [Material UI karkasas](https://material-ui.com/)
 * [ES6 named imports](https://medium.com/@etherealm/named-export-vs-default-export-in-es6-affb483a0910)
 * [props naudojimas Material komponentuose](https://material-ui.com/api/list-item-text/)
+
+---
+[SEKANTIS ŽINGSNIS &rarr;](https://github.com/saulyz/event-voter-workshop/wiki/%C5%BDingsnis-03)
